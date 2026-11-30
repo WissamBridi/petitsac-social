@@ -225,6 +225,9 @@ const CLIENTS = [
   { k: 'cr', name: 'Cap Résidences', who: 'client', whoName: 'Ibrahim', color: '#17725B', tint: '#DDF0E9', app: 'https://capresidences-app.web.app/',
     email: 'admin@capresidences-app.firebaseapp.com',
     fb: { apiKey: 'AIzaSyATUBQu-npbAHtwMISu7KKIZH6KqS9DtLY', authDomain: 'capresidences-app.firebaseapp.com', projectId: 'capresidences-app', appId: '1:859110374799:web:47d37a20d989867c175ffa' } },
+  { k: 'im', name: 'Imaginove', who: 'client', whoName: 'Jean-Charles', color: '#BD1622', tint: '#F9E1E3', app: 'https://imaginove-app.web.app/',
+    email: 'admin@imaginove-app.firebaseapp.com',
+    fb: { apiKey: 'AIzaSyDACtXEp9kyk_i3gnd7MfZRHIYRkJ57-nk', authDomain: 'imaginove-app.firebaseapp.com', projectId: 'imaginove-app', appId: '1:65358227627:web:b9e11f3ad888cd7d86efee' } },
 ];
 const CL = Object.fromEntries(CLIENTS.map((c) => [c.k, c]));
 
@@ -234,7 +237,7 @@ const show = (id, on) => $(id).classList.toggle('hidden', !on);
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const DOW = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-const FMT = { carrousel: 'Carrousel', visuel: 'Visuel', reel: 'Reel', story: 'Story', couverture: 'Couverture Facebook', texte: 'Texte' };
+const FMT = { carrousel: 'Carrousel', visuel: 'Visuel', reel: 'Reel', story: 'Story', couverture: 'Couverture Facebook', texte: 'Texte', charte: 'Charte' };
 const NET = { igfb: 'Instagram + Facebook', ig: 'Instagram', fb: 'Facebook', tiktok: 'TikTok' };
 const SVG = {
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.5" fill="currentColor"/></svg>',
