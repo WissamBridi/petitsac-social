@@ -1,57 +1,49 @@
 {
-  "generated_at": "2026-12-01T15:50:51.614535+00:00",
+  "generated_at": "2026-12-02T01:45:55.598197+00:00",
   "volumes": {
     "no_bed": 30,
     "music_bed": 18
   },
   "items": {
-    "reel-40-abdou": {
-      "id": "2118719125216762",
-      "title": "Get Up Funk",
-      "artist": "bbox",
-      "type": "music",
-      "preview": "https://video-iad6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQOGv9DRX0QDyEnAa-uZyv2tKA8rT2lsDlT1vYWtQaFT_26rJOFXErWJLeWbdR52Uq2-FypPtQ6qztuqs4Iiyy1h.mp4?strext=1&_nc_cat=110&_nc_sid=b66105&_nc_ht=video-iad6-1.xx.fbcdn.net&_nc_ohc=7hpm-npDC_cQ7kNvwFyQVsO&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjoxMzA1MDI3ODI0MTM0MDc0LCJhc3NldF9hZ2VfZGF5cyI6NjA2LCJ2aV91c2VjYXNlX2lkIjoxMDgyMiwiZHVyYXRpb25fcyI6MTYxLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=d2c842566f1abb0&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HQ181SUIyZEZ4T19HXzhFQUZVaU5fOG8ycllWYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAm9J6J_s660QQVAigCQzMsF0BkMCDEm6XjGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWMqQEA&edm=AOP_XFkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9wPiA7HD9YtFDWZH45laLthse1-9w5fPKYApHb35uw2eRAwxDy-qoizmGA94hPhltPkQslXVZJuST3cm4LHq2wXgk-e5CBLWVpD&oh=00_AQWOMEBqlzGGf-0ICyB9zPTO9EmG0VOBHdpntO05l7Jf6w&oe=6B14B22C",
-      "duration_ms": 161504
-    },
     "reel-41-seynabou": {
-      "id": "3659128027570477",
-      "title": "Put My Tag On The Skyline",
-      "artist": "Auralux",
+      "id": "941658947548420",
+      "title": "Bender (Reels Sound - Reveal)",
+      "artist": "Sam Marshall",
       "type": "music",
-      "preview": "https://video-iad6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQNsHRiebOlzpYnCR-pSX0ShNeLiaXgBJV1drBXgOUb_v249LntoQbxTuhQM9sJIvow0uobU0csIaz4ZWmMK4x4E.mp4?strext=1&_nc_cat=104&_nc_sid=b66105&_nc_ht=video-iad6-1.xx.fbcdn.net&_nc_ohc=MKXsYzL39L4Q7kNvwHDW4NK&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjoxMDQ2MzMxMjYxMzM4MzQ1LCJhc3NldF9hZ2VfZGF5cyI6MTAzLCJ2aV91c2VjYXNlX2lkIjoxMDU2OCwiZHVyYXRpb25fcyI6NjIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=455909682f665e4e&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HTlZ5Znk3VFBmR0UxU1lGQUo3b1RRWWdjUUJmYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAm0ouysr_o2wMVAigCQzMsF0BPR--dsi0OGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWQpQEA&edm=AOP_XFkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U6v4crX_TfYL8g0h2YWQv5aVVb_CGGabrfqBXVYLn4den4r-xKTql-pSbyZLcjBG7TCAvLOafipPrldkbFNiDqRr8l-AW376smBA&oh=00_AQVefAtRn4piadhCYucj0pjUIEZ9SVHS-gqIXBecOF24eQ&oe=6B14CACE",
-      "duration_ms": 62562
+      "preview": "https://video-sjc6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQPF35AxgSWsj0KbIExF_ad6BxKzPX9p9Sgi9rd-298eev_M5mfOX9281T7RZyzM5tPPoef9ZvdvxcrJh3fqbbJQ.mp4?strext=1&_nc_cat=1&_nc_sid=b66105&_nc_ht=video-sjc6-1.xx.fbcdn.net&_nc_ohc=w-mgnrapa8YQ7kNvwExh0eQ&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjo2NDE1NDQ1MTQ4NzI1NjcsImFzc2V0X2FnZV9kYXlzIjo2OTgsInZpX3VzZWNhc2VfaWQiOjEwODIyLCJkdXJhdGlvbl9zIjoyNiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=fce090b861746df4&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HSnNhRGlCSU9hX0hpSHNFQU9ZUGVvTVZWaGQxYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAm7pPVjufeowIVAigCQzMsF0A6M7ZFocrBGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWMqQEA&edm=AOP_XFkEAAAA&_nc_zt=28&_nc_enc=U6-GpeAUm0w4FHu9nxqOAZ5egmYwqyp-Qb-4xrIc1NP1QUDUfLO6X60pEgjNM0b5PgOqbJiIsUMl0zOXv0RI27dwAXS6aSBwYz_s&oh=00_AQVa7Ai4xID6MN1ktAoXrL6q-K7duo2xRv-f6qOduvucFA&oe=6B153432",
+      "duration_ms": 26200
     },
     "reel-42-moustapha": {
-      "id": "1344407933128422",
-      "title": "Sounds Like Summertime Remix (Michael Rix)",
-      "artist": "Sleeping Lion",
+      "id": "1005392558087410",
+      "title": "Eternal Dance (Instrumental)",
+      "artist": "GEEZ",
       "type": "music",
-      "preview": "https://video-iad3-2.xx.fbcdn.net/o1/v/t2/f2/m69/AQOtTeJuuv8qntlYWpAfbRnULkPx5rmLfcWdXbcgHkijRjQd5YdVrqJCQrE_CE_AfftJ0aDWjPecbrYMGnU1t37M.mp4?strext=1&_nc_cat=105&_nc_sid=b66105&_nc_ht=video-iad3-2.xx.fbcdn.net&_nc_ohc=E7eE8J2tgAcQ7kNvwHen2ZP&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjoxMzQ5NDk2MTc5MDYyNDE4LCJhc3NldF9hZ2VfZGF5cyI6MTEyNiwidmlfdXNlY2FzZV9pZCI6MTA1NjgsImR1cmF0aW9uX3MiOjE3NCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=25b78d8ec1bd6467&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HRDh5U3lCaDlOd0JDUHNEQUpfa29ZMENUaGR6Ym1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmpNqHhoLX5QQVAigCQzMsF0BlwZmZmZmaGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWQpQEA&edm=AOP_XFkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9HS3yqx53nj9pv7kASX8bRXtdxoEXx_BO4LV_Py6pFdVJZfI3_QDuHI98-zCOWes_TFT9QgAYYlxmEnKktqySFC6FXIRI4nAo64&oh=00_AQWZLLw7_cEoDyHQ4A5iwDDzeIMlvVhDLgC53bJkvjKFKQ&oe=6B14CCC1",
-      "duration_ms": 174050
+      "preview": "https://video-sjc6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQMjRDHMBb_n02g9bTcpEb_HjEuzR3HN5ftBUQd3LePKYP0XEgiTztrC81wHYVZag2ImaGjNm8onNHSAPgzCuZC0.mp4?strext=1&_nc_cat=104&_nc_sid=b66105&_nc_ht=video-sjc6-1.xx.fbcdn.net&_nc_ohc=WW4YI1VjHnoQ7kNvwFwAh8W&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjoxNTg3MTU5MzAyMTY2MTgwLCJhc3NldF9hZ2VfZGF5cyI6Njk4LCJ2aV91c2VjYXNlX2lkIjoxMDgyMiwiZHVyYXRpb25fcyI6MTYwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=524436aea1d77b8f&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HSWN3RmlDNV9yUmxxemdDQUt6RFFHczZZdXNWYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmyNrCpurg0QUVAigCQzMsF0BkDMzMzMzNGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWMqQEA&edm=AOP_XFkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9HxJgPESs-pZ7k1SNUe0KqJsqkyDlFgsE3gkQa18xj6Mr05KLaRwBX577Mi1WQipeSCuDgi2ZOf0Pp_NEi_CPZ5juBJFjQCoucK&oh=00_AQUt2Fg4E68M_Tj57nsX0VWYmNtqvUVlitlF36Np5EG_lA&oe=6B153742",
+      "duration_ms": 160400
     },
     "reel-43-marieme": {
-      "id": "1398708005534148",
-      "title": "Walk",
-      "artist": "LAVLO",
+      "id": "298631822825202",
+      "title": "Waste My Time",
+      "artist": "5WEST",
       "type": "music",
-      "preview": "https://video-iad3-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQNXK7I_5OMhiNNtNg46z5dapnuTWMkTq1_pjcCTsSLFw7lapvwMEJafpCyLl0W3cL1UBZJS6rYVTpuanbxM6Rbg.mp4?strext=1&_nc_cat=105&_nc_sid=b66105&_nc_ht=video-iad3-1.xx.fbcdn.net&_nc_ohc=-bwugeNtd8AQ7kNvwFE1Txa&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjoxNTg5MDg0MjU2MjYwMDg5LCJhc3NldF9hZ2VfZGF5cyI6MTE3LCJ2aV91c2VjYXNlX2lkIjoxMDU2OCwiZHVyYXRpb25fcyI6NjMsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=75420282ad74ccfa&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HTVMzcEMzOWJvV2dJTUVGQUp6WUo1RUxEMm9hYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAm8r_mqfDQ0gUVAigCQzMsF0BPszMzMzMzGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWQpQEA&edm=AOP_XFkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U4a5Z7kEdZBC0HOu6PmaFKMpEzs-fdw2ucqNxD1zrJKz5cjchjmbIt2VR5Ho92S3WRyLnRLu0hETR-XRj47ltwgsAvBjADKMFNDB&oh=00_AQUBrA7Gb0JaMbYnLgbQ5D0qC92ftQKFd2AmXk0RJ8upqQ&oe=6B14C791",
-      "duration_ms": 63400
+      "preview": "https://video-sjc6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQO56QWVBwEHtJrZ0eDNjuu26gKHfX6COKjSZCx6eLqvsSYlHxg-MseUaBBM0vSnlbXd4R5pfhdTTnL2C7oU4rFS.mp4?strext=1&_nc_cat=1&_nc_sid=b66105&_nc_ht=video-sjc6-1.xx.fbcdn.net&_nc_ohc=kHw1uGs2JB4Q7kNvwGAXQSP&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjo3NDU0MjMzNjc0MDcxNzUsImFzc2V0X2FnZV9kYXlzIjoxMjE4LCJ2aV91c2VjYXNlX2lkIjoxMDU2OCwiZHVyYXRpb25fcyI6MTkyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=1fec5a020ede3b0a&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HQ2FfSWlCWjVObUZCWm9HQUhxX2laVGxGVXNvYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmjpms8Kz90gIVAigCQzMsF0BoG8an752yGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWQpQEA&edm=AOP_XFkEAAAA&_nc_zt=28&_nc_enc=UwDObEZeQOnoWLoJ0DF-azWyFZy8vpS5dBlCccpz6JT7-1U_6-gzCi5N1RUXuxCV_rfqKFp5pR5c55XQCa3XK0X9l8254U4qRRnz&oh=00_AQUs1IFc90l6HI3ZSwky4OVMIs7GD3GMaqUj2evADqlG-w&oe=6B15378B",
+      "duration_ms": 192868
     },
     "reel-44-alioune": {
-      "id": "670370158013398",
-      "title": "First To The Finish Line",
-      "artist": "Trout Recording",
+      "id": "3250002591996512",
+      "title": "Let's Float",
+      "artist": "Jazmine",
       "type": "music",
-      "preview": "https://video-iad3-2.xx.fbcdn.net/o1/v/t2/f2/m69/AQMPpfdo8LXg_Ghd_MFa5lbqayoRP0lU0l41Y-vqNaU2Wtu0u0i3okc3muhuSIss0FLK8tvlsn6b_BxiP5lPYDmj.mp4?strext=1&_nc_cat=101&_nc_sid=b66105&_nc_ht=video-iad3-2.xx.fbcdn.net&_nc_ohc=iEeMRsW8pKIQ7kNvwElLVC6&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjo0MzYzNjgxNzU2NDQ0NDMsImFzc2V0X2FnZV9kYXlzIjoxNDkxLCJ2aV91c2VjYXNlX2lkIjoxMDU2OCwiZHVyYXRpb25fcyI6MTk3LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=ef22349ea884f944&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HSkpIT3lEdEgwUnBXZXdHQU9ZZmtYdlNnQTUyYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmtvzNofy3xgEVAigCQzMsF0Boq4UeuFHsGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWQpQEA&edm=AOP_XFkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=Uw2TeRlhza_kMHxqXy04rFZSp3hsZr7_4Ba-dn0tYahnblVz6GCuHyZSAK2SJrLi7xr69JSLa4N5DcZsPtlbL8AKEEIBzoOfSn9-&oh=00_AQUKhY1BcPBbbKP5mlKjK-p-iEqxsPEmAotG5Ue4wfk8Dg&oe=6B14CB49",
-      "duration_ms": 197360
+      "preview": "https://video-sjc6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQMejAf94afAe6eEjM2Zffl3Vuxg_DaHru1hyl5obUAOw85K7wxAWxW-Nr3Mi0kNepG9neBXDYZNeoQY7lPwADZM.mp4?strext=1&_nc_cat=1&_nc_sid=b66105&_nc_ht=video-sjc6-1.xx.fbcdn.net&_nc_ohc=pF08m717sqcQ7kNvwEr0BB8&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjoxMzg2MDE5Njc4NzIzNjIzLCJhc3NldF9hZ2VfZGF5cyI6MTUyMiwidmlfdXNlY2FzZV9pZCI6MTA1NjgsImR1cmF0aW9uX3MiOjE2OCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=baf2c009dfb3c94d&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HSHlFTnlCR2NGanJndFVEQUVwa1p2cElXS3M5Ym1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmzvjQqfuk9gQVAigCQzMsF0BlC--dsi0OGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWQpQEA&edm=AOP_XFkEAAAA&_nc_zt=28&_nc_enc=UxknQMwTB-w_CAg29nZxk-hwtvkhSrlFmN5qu7yCCOL1MjdyuFTdgjtx8H5rYEv2ew-fNx6HqH5A-k1wCmBwMdt79Q-GHaJKHbpN&oh=00_AQXW8B1IK0AsfNdwyr7aFVfL6Wo5bjOWvx8iS5HUsnvGsg&oe=6B154B54",
+      "duration_ms": 168373
     },
     "reel-45-babacar": {
-      "id": "2083572552066081",
-      "title": "Again And Again (Instrumental)",
-      "artist": "half.cool",
+      "id": "1557879151330791",
+      "title": "The Edge",
+      "artist": "Ross Lara",
       "type": "music",
-      "preview": "https://video-iad3-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQMBHbqezgmt6WDgxNOgi1dme7rswOQspHnVawI9nzzQsJ5X6Kfk0gJKsKzhVjvFBCN8MClGDMU098qUafwdg_Zw.mp4?strext=1&_nc_cat=100&_nc_sid=b66105&_nc_ht=video-iad3-1.xx.fbcdn.net&_nc_ohc=YWTyrD0sMVwQ7kNvwFHlytT&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjoxMzQ5NjUzNTg2MTY5NTE1LCJhc3NldF9hZ2VfZGF5cyI6NjY1LCJ2aV91c2VjYXNlX2lkIjoxMDgyMiwiZHVyYXRpb25fcyI6MTc4LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=288ef1490e0e6909&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HTXdSVnlBUmxyQWx1R01HQUpSUHB6R0hUTkFzYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAm1rqW6Zbg5QQVAigCQzMsF0BmSrhR64UfGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWMqQEA&edm=AOP_XFkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U3kSn4_EfSTTAvAnVSZ8QmJZUEygKPZKXaPGXpQwVGlI07kM59cV7QYuDFwd-AeGLNQQYoEZBJvUDy8HaNkgmfLevL1YegIcMF1o&oh=00_AQVN-ZLP4nmFfB3MPb2fJbDTgE56ZDwvozIF78UuanbTKA&oe=6B14CC52",
-      "duration_ms": 178340
+      "preview": "https://video-sjc6-1.xx.fbcdn.net/o1/v/t2/f2/m69/AQM_pNNohqUFcK45YF4nLUroVz2YqbJ0Do2z4VuVjcLyf5xnMkaEmYpVn07AakVBvTM3bEWfSQB5lDK8JNuTZcXr.mp4?strext=1&_nc_cat=1&_nc_sid=b66105&_nc_ht=video-sjc6-1.xx.fbcdn.net&_nc_ohc=HLTMYDZKkMgQ7kNvwHY2vMW&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMC5kYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvIiwieHB2X2Fzc2V0X2lkIjo4Njg1NjY3MTUwMzM5OTksImFzc2V0X2FnZV9kYXlzIjoxNTUzLCJ2aV91c2VjYXNlX2lkIjoxMDU2OCwiZHVyYXRpb25fcyI6MTg0LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=4ad9d90b26fefd0a&_nc_vs=HBkcFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HTm1ZT3lCb1Q0UGVsdEVJQURBaVpEcVFlRVJjYm1FeUFBQUYVAgLIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmnqabqJ79igMVAigCQzMsF0BnHaHKwIMSGBxkYXNoX2xuX2hlYWFjX3ZicjNfbXB4X2F1ZGlvEQB1AGWQpQEA&edm=AOP_XFkEAAAA&_nc_zt=28&_nc_enc=U-pXbFMsqEAIkcHcQN94lHnK1NTutRBFyzQthAjsgaeLNR8qf2G8gOX3lERk1r2ddJepzLOxnKisX5VOerG0Xc6K8z4f7yy9XyBB&oh=00_AQU7ed6_UTgXhGITv8UixXUWZoEGlT_VkSHvdeztXdNPvg&oe=6B153E30",
+      "duration_ms": 184926
     }
   }
 }
