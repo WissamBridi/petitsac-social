@@ -530,5 +530,16 @@
     "kind": "post",
     "published_at": "2026-12-01T19:03:56.887982+00:00",
     "permalink": "https://www.instagram.com/p/Dgar-QOldQY/"
+  },
+  {
+    "id": "reel-41-seynabou",
+    "kind": "reel",
+    "published_at": "2026-12-02T16:06:55.296578+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgc8bMaCGWM/",
+    "audio": {
+      "id": "2122297812046359",
+      "title": "Toasted",
+      "artist": "cloud cover"
+    }
   }
 ]
