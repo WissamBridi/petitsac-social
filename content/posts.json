@@ -755,5 +755,37 @@
     "video_musique": "reel_45_musique.mp4",
     "date": "2026-12-06",
     "caption": "Le Déclic · Épisode 28\n\nVos clients vont aussi chez le voisin ? Donnez-leur une raison de revenir. ✦\n\nBabacar a une station de lavage à Kaolack. Le travail est soigné, mais ses clients allaient au hasard. Une carte de fidélité, un tampon par lavage, et le dixième est offert : les clients reviennent chez lui, et la carte se remplit.\n\nRécompensez vos fidèles. Envoyez cette vidéo à un commerçant.\n\nUne histoire inspirée de vrais commerçants. Petit Sac aide les entreprises à se faire remarquer : abonnez-vous pour l'épisode de demain.\n\nP.S. le petit mot en plus. ✦\n\n#PetitSac #LeDeclic #Lavage #Fidelite #Commerce #Kaolack #Senegal"
+  },
+  {
+    "id": "story-46-dans-le-sac",
+    "type": "story",
+    "video": "story_46.mp4",
+    "cover": "story_46_cover.jpg",
+    "titre": "Qu'est-ce qu'il y a dans le sac ?",
+    "date": "2026-12-06"
+  },
+  {
+    "id": "story-47-transforme-cocotte",
+    "type": "story",
+    "video": "story_47.mp4",
+    "cover": "story_47_cover.jpg",
+    "titre": "Petit Sac transforme : le site de La Cocotte",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "story-48-conseil-bio",
+    "type": "story",
+    "video": "story_48.mp4",
+    "cover": "story_48_cover.jpg",
+    "titre": "P.S. le petit conseil : votre bio Instagram",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "story-49-deformation-pro",
+    "type": "story",
+    "video": "story_49.mp4",
+    "cover": "story_49_cover.jpg",
+    "titre": "Déformation professionnelle",
+    "date": "2026-12-09"
   }
 ]

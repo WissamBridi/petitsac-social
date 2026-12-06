@@ -48,6 +48,7 @@ h1 em{color:var(--terra)}
 .tag{font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
 .t-reel{background:#F9E3DE;color:var(--terra)}
 .t-post{background:#FCEBCD;color:#8A5A12}
+.t-story{background:#E3EEDC;color:#3F5A31}
 .s-done{background:#DDF3E6;color:#18753F}
 .s-next{background:#EEE9FB;color:#4A3AA8}
 .s-late{background:#FDEBDD;color:var(--warn)}
@@ -120,6 +121,7 @@ footer{margin-top:40px;color:var(--soft);font-size:12px}
     <button class="chip on" data-f="all">Tout</button>
     <button class="chip" data-f="reel">Reels</button>
     <button class="chip" data-f="post">Publications</button>
+    <button class="chip" data-f="story">Stories</button>
   </div>
 
   <div id="out"><p class="empty">Chargement…</p></div>
@@ -142,9 +144,9 @@ document.getElementById('clients').innerHTML = CLIENTS.map((c) => `<a class="lnk
 // Sources : la file (posts.json), le journal (published.json) et la mise de côté (hold.json) du dépôt, lus en direct
 const RAW = 'https://raw.githubusercontent.com/WissamBridi/petitsac-social/main/content/';
 const MEDIA = '../images/';
-const SLOT = { post: 'Publication', reel: 'Reel' };
-const HOUR = { post: 19, reel: 16 };   // heure de publication (heure du Sénégal = UTC)
-const END = { post: 23 * 60 + 30, reel: 23 * 60 + 50 };   // fin de la fenêtre de publication (minutes, UTC = heure du Sénégal)
+const SLOT = { post: 'Publication', reel: 'Reel', story: 'Story' };
+const HOUR = { post: 19, reel: 16, story: 9 };   // heure de publication (heure du Sénégal = UTC)
+const END = { post: 23 * 60 + 30, reel: 23 * 60 + 50, story: 13 * 60 };   // fin de la fenêtre de publication (minutes, UTC = heure du Sénégal)
 let FILTER = 'all', DATA = null;
 
 const $ = (id) => document.getElementById(id);
@@ -153,14 +155,14 @@ const dayKey = (d) => d.toISOString().slice(0, 10);
 const fmtDay = (k) => new Date(k + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const fmtWeek = (k) => new Date(k + 'T12:00:00Z').toLocaleDateString('fr-FR', { weekday: 'long', timeZone: 'UTC' });
 const fmtTime = (iso) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).replace(':', ' h ');
-const kindOf = (p) => (p.type === 'reel' ? 'reel' : 'post');
+const kindOf = (p) => (p.type === 'reel' || p.type === 'story' ? p.type : 'post');
 
 // Titre lisible : la première phrase de la légende, l'épisode à part
 function titles(p) {
   const lines = (p.caption || '').split('\n').map((l) => l.trim()).filter(Boolean);
   let ep = '';
   if (/^Le Déclic/.test(lines[0] || '')) ep = lines.shift();
-  return { ep, title: (lines[0] || p.id).replace(/\s*✦\s*$/, '').replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f') };
+  return { ep, title: (lines[0] || p.titre || p.id).replace(/\s*✦\s*$/, '').replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f') };
 }
 
 // Lecture par l'API GitHub publique (sans clé) : raw.githubusercontent garde un cache de 5 min après chaque modification
@@ -197,7 +199,7 @@ function build({ posts, pub, hold }) {
   // À venir : on rejoue jour par jour la règle de publish.py (pick) : un élément par file et par jour,
   // d'abord le plus ancien daté dont la date est arrivée, sinon le premier sans date ; sinon le jour reste vide.
   const nextStart = {};
-  ['post', 'reel'].forEach((kind) => {
+  ['post', 'reel', 'story'].forEach((kind) => {
     const doneToday = pub.some((e) => (e.kind || kindOf(byId[e.id] || {})) === kind && e.published_at.slice(0, 10) === today);
     const d = new Date(today + 'T00:00:00Z');
     if (doneToday || mins > END[kind]) d.setUTCDate(d.getUTCDate() + 1);
@@ -280,9 +282,9 @@ function reelPlayer(t) {
 
 function card(r) {
   const { p, kind } = r, { ep, title } = titles(p);
-  const img = kind === 'reel' ? p.cover : (p.images || [])[0];
+  const img = kind === 'post' ? (p.images || [])[0] : p.cover;
   const media = img ? `<button class="thumb ${kind}" data-k="${kind}" data-v="${esc(p.video || '')}" data-id="${esc(p.id)}" data-done="${r.status === 'done' ? 1 : ''}" data-i="${esc(img)}" aria-label="Voir">
-      <img loading="lazy" src="${MEDIA + esc(img)}" alt="">${kind === 'reel' ? '<span class="play"></span>' : ''}</button>` : '';
+      <img loading="lazy" src="${MEDIA + esc(img)}" alt="">${kind !== 'post' ? '<span class="play"></span>' : ''}</button>` : '';
   const st = { done: ['s-done', 'Publié'], next: ['s-next', 'Programmé'], late: ['s-late', 'En cours'] }[r.status];
   const when = r.status === 'done' ? `Publié à ${fmtTime(r.at)}` : r.status === 'late' ? `Publication en cours aujourd’hui (${HOUR[kind]} h)` : `Prévu à ${HOUR[kind]} h`;
   return `<div class="item">${media}<div class="meta">
@@ -317,7 +319,7 @@ function render() {
   const days = {};
   show.forEach((r) => (days[r.day] = days[r.day] || []).push(r));
   const keys = Object.keys(days).sort();
-  const order = { reel: 0, post: 1 };
+  const order = { story: 0, reel: 1, post: 2 };
   const block = (ks) => ks.map((k) => `<div class="day"><div class="date"><div class="d">${fmtDay(k)}</div><div class="w">${fmtWeek(k)}</div>${k === today ? '<span class="today">Aujourd’hui</span>' : ''}</div>
       <div class="items">${days[k].sort((a, b) => order[a.kind] - order[b.kind]).map(card).join('')}</div></div>`).join('');
   const up = keys.filter((k) => days[k].some((r) => r.status !== 'done') || k === today);
@@ -343,6 +345,7 @@ $('filters').addEventListener('click', (e) => {
 $('out').addEventListener('click', (e) => {
   const t = e.target.closest('.thumb'); if (!t) return;
   if (t.dataset.k === 'reel' && t.dataset.v) { reelPlayer(t); $('dlg').showModal(); return; }
+  if (t.dataset.k === 'story' && t.dataset.v) { $('dlgBody').innerHTML = `<video src="${MEDIA + t.dataset.v}" controls autoplay playsinline></video>`; $('dlg').showModal(); return; }
   $('dlgBody').innerHTML = `<img src="${MEDIA + t.dataset.i}" alt="">`;
   $('dlg').showModal();
 });

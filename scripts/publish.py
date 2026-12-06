@@ -16,6 +16,8 @@ Variables d'environnement attendues (fournies par GitHub Actions / .env) :
 Images referencees par leur nom de fichier dans posts.json ; l'URL finale = BASE_URL + nom.
 Reel : {"type": "reel", "video": "x.mp4", "cover": "x.jpg", "caption": ..., "share_to_feed": true}
 (video MP4 H.264 + AAC 48 kHz <= 128 kb/s, 9:16, 3 a 90 s ; hebergee comme les images).
+Story : {"type": "story", "video": "x.mp4", "titre": "..."} (video 9:16, 3 a 60 s, musique deja mixee : pas de son
+tendance ni de legende ni de sticker par l'API ; file a 9 h, KIND=story).
 """
 import datetime, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 
@@ -35,13 +37,14 @@ KIND = os.environ.get("KIND", "post").strip() or "post"
 if os.environ.get("POSTS_FILE"): POSTS = os.environ["POSTS_FILE"]   # test local uniquement
 
 
-def kind_of(p): return "reel" if p.get("type") == "reel" else "post"
+def kind_of(p): return p.get("type") if p.get("type") in ("reel", "story") else "post"
 
 
 # Plage horaire de publication (heure du Sénégal = UTC). GitHub déclenche parfois ses créneaux avec des HEURES
 # de retard : un créneau du soir arrivé après minuit publiait en pleine nuit ET consommait le quota du jour
 # suivant (incident du 22/10). Hors plage : on ne publie rien, le prochain créneau du jour s'en chargera.
-WINDOW = {"post": (19 * 60, 23 * 60 + 30), "reel": (16 * 60, 23 * 60 + 50)}   # Reels à 16 h, photos à 19 h (demande de Wissam, 29/10)
+WINDOW = {"post": (19 * 60, 23 * 60 + 30), "reel": (16 * 60, 23 * 60 + 50),   # Reels à 16 h, photos à 19 h (demande de Wissam, 29/10)
+          "story": (9 * 60, 13 * 60)}                                            # stories à 9 h (demande de Wissam, 06/12)
 
 
 def in_window(kind, now=None):
@@ -143,6 +146,9 @@ def publish_container(cid, post=None):
             if m:
                 log("Malgre l'erreur, le media est en ligne (container %s) : on le journalise." % st)
                 return m["id"], m.get("permalink", "")
+        if st == "PUBLISHED" and post and post.get("type") == "story":
+            log("Malgre l'erreur, la story est publiee (container PUBLISHED) : on la journalise.")
+            return cid, ""
         if st == "PUBLISHED":
             log("ALERTE: container PUBLISHED mais media introuvable sur le fil ; verifier le compte.")
         return None
@@ -273,8 +279,29 @@ def publish_reel(post):
     return link
 
 
+def publish_story(post):
+    """Story vidéo (ou image) : l'API n'accepte ni légende, ni son tendance, ni sticker ; la musique est dans la vidéo."""
+    p = {"media_type": "STORIES", "access_token": TOKEN}
+    if post.get("video"): p["video_url"] = BASE + post["video"]
+    else: p["image_url"] = BASE + post["images"][0]
+    r = api("POST", IG + "/media", p)
+    if "error" in r: log("echec container story: %s" % r["error"]); return None
+    cid = r.get("id")
+    log("Story en traitement chez Instagram (container %s)..." % cid)
+    if not wait_ready(cid, tries=72 if post.get("video") else 20, pause=5): log("ECHEC: la story n'a pas ete traitee a temps"); return None
+    if DRY:
+        log("DRY_RUN: story prete a publier, non envoyee. creation_id=%s" % cid); return "dry"
+    res = publish_container(cid, post)
+    if not res: return None
+    mid, link = res
+    log("PUBLIE (story) media_id=%s" % mid)
+    post["_media_id"] = mid
+    return link or "story"
+
+
 def publish_post(post):
     if post.get("type") == "reel": return publish_reel(post)
+    if post.get("type") == "story": return publish_story(post)
     imgs = post.get("images", [])
     caption = post.get("caption", "")
     if not imgs: log("post sans image"); return None
@@ -358,7 +385,7 @@ def main():
             log("(info) deja publie aujourd'hui (%s) ; DRY_RUN continue quand meme pour tester la chaine." % already[0])
         else:
             log("Deja publie aujourd'hui (%s, file %s), rien a faire sur ce creneau." % (already[0], KIND)); return
-    if not FORCE_ID:
+    if not FORCE_ID and KIND != "story":   # /media ne liste pas les stories : pour elles, le journal fait foi
         live = already_on_instagram(KIND)
         if live:
             if DRY: log("(info) un média '%s' est déjà en ligne aujourd'hui (%s) ; DRY_RUN continue." % (KIND, live))
@@ -384,7 +411,7 @@ def main():
         post = None
     if not post:
         log("Rien a publier aujourd'hui."); return
-    log("Publication du post '%s' (%s)" % (post.get("id"), "Reel" if post.get("type") == "reel" else "%d image(s)" % len(post.get("images", []))))
+    log("Publication du post '%s' (%s)" % (post.get("id"), {"reel": "Reel", "story": "story"}.get(post.get("type")) or "%d image(s)" % len(post.get("images", []))))
     # Règle : toute référence/source doit être vérifiable en ligne au moment de publier.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import check_refs
@@ -407,7 +434,7 @@ def main():
         log("ECHEC: le post reste en file pour le prochain run."); sys.exit(1)
     if not DRY:
         entry = {"id": post["id"], "kind": kind_of(post), "published_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                 "permalink": link if isinstance(link, str) else ""}
+                 "permalink": link if isinstance(link, str) and link.startswith("http") else ""}
         if post.get("_audio"): entry["audio"] = {k: post["_audio"][k] for k in ("id", "title", "artist")}
         comment_failed = False
         if post.get("comment"):

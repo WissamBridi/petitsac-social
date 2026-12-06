@@ -1,0 +1,64 @@
+name: Publication story quotidienne
+
+on:
+  schedule:
+    # Story du jour à 9 h (heure du Sénégal = UTC), demande de Wissam du 06/12. Créneaux de rattrapage ; publish.py ne
+    # publie qu'une story par jour et seulement dans la plage 09:00-13:00 UTC
+    # (le secours du Mac prend le relais de 11 h 15 à 13 h).
+    - cron: "4 9 * * *"
+    - cron: "34 9 * * *"
+    - cron: "4 10 * * *"
+    - cron: "34 10 * * *"
+    - cron: "4 11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Préparer sans publier (1 = oui)"
+        required: false
+        default: "0"
+      force_id:
+        description: "Publier un id de post précis (optionnel)"
+        required: false
+        default: ""
+  # Test technique : un push qui modifie ce fichier lance un run en DRY_RUN (ne publie jamais).
+  push:
+    branches: [main]
+    paths: [".github/test-run-story"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-daily
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publier la story du jour
+        env:
+          IG_USER_ID: "17841422677537452"
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          BASE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/images/"
+          GRAPH_VERSION: "v21.0"
+          DRY_RUN: ${{ github.event_name == 'push' && '1' || github.event.inputs.dry_run }}
+          FORCE_ID: ${{ github.event.inputs.force_id }}
+          KIND: "story"
+        run: python3 scripts/publish.py
+
+      - name: Journaliser la story publiée
+        if: ${{ always() && github.event_name != 'push' && github.event.inputs.dry_run != '1' }}
+        run: |
+          if [ -n "$(git status --porcelain content/published.json)" ]; then
+            git config user.name "petitsac-bot"
+            git config user.email "bot@petitsac.local"
+            git add content/published.json
+            git commit -m "chore: story publiée le $(date -u +%Y-%m-%d)"
+            git pull --rebase -q origin main || true
+            git push
+          else
+            echo "Rien à journaliser."
+          fi
