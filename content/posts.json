@@ -787,5 +787,45 @@
     "cover": "story_49_cover.jpg",
     "titre": "Déformation professionnelle",
     "date": "2026-12-09"
+  },
+  {
+    "id": "story-50-deformation-menu",
+    "type": "story",
+    "video": "story_50.mp4",
+    "cover": "story_50_cover.jpg",
+    "titre": "Déformation professionnelle n° 2 : le menu",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "story-51-conseil-google",
+    "type": "story",
+    "video": "story_51.mp4",
+    "cover": "story_51_cover.jpg",
+    "titre": "P.S. le petit conseil n° 2 : la fiche Google",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "story-52-coulisses-verifs",
+    "type": "story",
+    "video": "story_52.mp4",
+    "cover": "story_52_cover.jpg",
+    "titre": "Dans les coulisses du sac : avant de publier",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "story-53-transforme-legendes",
+    "type": "story",
+    "video": "story_53.mp4",
+    "cover": "story_53_cover.jpg",
+    "titre": "Petit Sac transforme : vos légendes",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "story-54-conseil-logo",
+    "type": "story",
+    "video": "story_54.mp4",
+    "cover": "story_54_cover.jpg",
+    "titre": "P.S. le petit conseil n° 3 : le logo en tout petit",
+    "date": "2026-12-14"
   }
 ]
