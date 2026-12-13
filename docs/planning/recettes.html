@@ -133,6 +133,13 @@ details.alt form{margin-top:12px}
 .kpi.hi .prev em{color:var(--ocre)}
 .kpi.hi .prev b{color:var(--bg)}
 th.r{text-align:right}
+.kpi .pos{color:#18753F}.kpi .neg{color:var(--terra)}
+.kpi .prev.ink em,.kpi .prev.ink b{color:var(--ink)}
+.kpi .prev.ink b.neg{color:var(--terra)}
+.cost h2 em{color:var(--violet)}
+.cost .grid{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.cost tr.off td{opacity:.6}
+.cost tr.off td.ra{opacity:1}
 .recap td.cl small{display:block;font-weight:400;color:var(--soft);font-size:12px}
 .recap .nil{color:var(--soft);opacity:.55}
 .recap tr.hl td{background:#FFF6E6}
@@ -175,7 +182,7 @@ footer{margin-top:40px;color:var(--soft);font-size:12px}
     <div>
       <div class="brand">Petit Sac · Espace privé</div>
       <h1>Les <em>recettes</em></h1>
-      <p class="sub">Chaque paiement client, en FCFA ou en euros, et le total encaissé.</p>
+      <p class="sub">Chaque paiement et chaque coût, en FCFA ou en euros, et ce qu’il reste à la fin.</p>
     </div>
     <div class="hbtn">
       <a class="btn" href="./">← Planning</a>
@@ -211,7 +218,7 @@ footer{margin-top:40px;color:var(--soft);font-size:12px}
     <p class="msg" style="margin-bottom:22px">Conversion au taux fixe : 1&nbsp;€ = 655,957&nbsp;FCFA.</p>
 
     <section class="card" id="formCard">
-      <h2 id="formTitle">Nouveau <em>paiement</em></h2>
+      <div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="formTitle">Nouveau <em>paiement</em></h2><button type="button" class="btn" id="goCost" style="white-space:nowrap">Saisir un coût</button></div>
       <form id="pay" class="grid" autocomplete="off">
         <div class="f c3">
           <div class="row" style="justify-content:space-between"><label for="client">Client</label><button type="button" class="lnkb" id="goCli">Gérer les clients</button></div>
@@ -261,6 +268,50 @@ footer{margin-top:40px;color:var(--soft);font-size:12px}
         <thead><tr><th><button id="sortBtn" title="Changer l’ordre">Date</button></th><th>Client</th><th style="text-align:right">Montant</th><th>Type</th><th>Il y a</th><th>Commentaire</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
         <tfoot id="foot"></tfoot>
+      </table></div>
+    </section>
+
+    <section class="card cost" id="costCard">
+      <h2 id="costTitle">Nouveau <em>coût</em></h2>
+      <form id="cost" class="grid" autocomplete="off">
+        <div class="f c3">
+          <label for="cLabel">Dépense</label>
+          <input id="cLabel" list="cLabels" maxlength="80" required placeholder="Ex. : abonnement Canva, déplacement, impression…">
+          <datalist id="cLabels"></datalist>
+        </div>
+        <div class="f c3">
+          <label for="cAmount">Montant</label>
+          <div class="row"><input id="cAmount" type="number" inputmode="decimal" min="0" step="any" required placeholder="15000"><div class="seg" id="cCur"><button type="button" data-c="XOF" class="on">FCFA</button><button type="button" data-c="EUR">€</button></div></div>
+        </div>
+        <div class="f c2">
+          <span class="l">Type</span>
+          <div class="seg" id="cType"><button type="button" data-t="ponctuel" class="on">Ponctuel</button><button type="button" data-t="mensuel">Mensuel</button></div>
+        </div>
+        <div class="f c2">
+          <label for="cDate" id="cDateLab">Date de la dépense</label>
+          <input id="cDate" type="date" required>
+        </div>
+        <div class="f c2">
+          <label for="cClient">Pour quel client</label>
+          <select id="cClient"></select>
+        </div>
+        <p class="msg c6 hidden" id="cHint">Saisissez-le une seule fois : il est ensuite compté automatiquement chaque mois à cette date, jusqu’à ce que vous touchiez « Arrêter ».</p>
+        <div class="f c6">
+          <label for="cComment">Commentaire (facultatif)</label>
+          <textarea id="cComment" rows="1" maxlength="600"></textarea>
+        </div>
+        <div class="acts">
+          <button class="btn main" id="cSave">Enregistrer le coût</button>
+          <button type="button" class="btn hidden" id="cCancel">Annuler la modification</button>
+          <span class="msg" id="cMsg"></span>
+        </div>
+      </form>
+      <h2>Les <em>coûts</em></h2>
+      <p class="msg" id="cInfo" style="margin:-6px 0 12px"></p>
+      <div class="tw"><table>
+        <thead><tr><th>Date</th><th>Dépense</th><th class="r">Montant</th><th>Type</th><th class="r">Total dépensé</th><th>Commentaire</th><th></th></tr></thead>
+        <tbody id="crows"></tbody>
+        <tfoot id="cfoot"></tfoot>
       </table></div>
     </section>
 
@@ -342,7 +393,7 @@ function since(s) {
 }
 
 // ---------- état ----------
-let clients = [], pays = [], cur = 'XOF', type = 'mensuel', disp = LS.get('ps-rec-disp') || 'XOF', asc = LS.get('ps-rec-asc') !== '0', editId = null, unsub = [];
+let clients = [], pays = [], costs = [], cur = 'XOF', type = 'mensuel', disp = LS.get('ps-rec-disp') || 'XOF', asc = LS.get('ps-rec-asc') !== '0', editId = null, unsub = [];
 const seg = (el, attr, val) => el.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset[attr] === val));
 $('cur').onclick = (e) => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; seg($('cur'), 'c', cur); } };
 $('type').onclick = (e) => { const b = e.target.closest('button'); if (b) { type = b.dataset.t; seg($('type'), 't', type); } };
@@ -403,6 +454,7 @@ onAuthStateChanged(auth, (u) => {
 async function start() {
   unsub.push(onSnapshot(collection(db, 'rec_clients'), (s) => { clients = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => a.name.localeCompare(b.name, 'fr')); fillClients(); render(); }, denied));
   unsub.push(onSnapshot(collection(db, 'rec_payments'), (s) => { pays = s.docs.map((d) => ({ id: d.id, ...d.data() })); fillFilter(); render(); }, denied));
+  unsub.push(onSnapshot(collection(db, 'rec_costs'), (s) => { costs = s.docs.map((d) => ({ id: d.id, ...d.data() })); fillLabels(); render(); }, denied));
   unsub.push(onSnapshot(doc(db, 'rec_meta', 'recap'), (s) => { groups = (s.exists() && s.data().groups) || []; render(); }, denied));
 }
 function denied(e) {
@@ -427,7 +479,7 @@ function fillClients() {
   const keep = $('client').value;
   $('client').innerHTML = '<option value="" disabled selected>Choisir un client</option>' + clients.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('') + '<option value="__new">+ Nouveau client…</option>';
   if (clients.some((c) => c.id === keep)) $('client').value = keep;
-  fillFilter();
+  fillFilter(); fillCostClients();
   $('clist').innerHTML = clients.map((c) => `<div class="ci" data-id="${c.id}"><input value="${esc(c.name)}" maxlength="80" aria-label="Nom du client"><em>${pays.filter((p) => p.clientId === c.id).length} paiement(s)</em><button class="rn">Renommer</button><button class="rm">Supprimer</button></div>`).join('') || '<p class="empty">Aucun client.</p>';
 }
 $('goCli').onclick = () => { $('cliBox').open = true; $('cliBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -451,6 +503,7 @@ $('clist').onclick = async (e) => {
     if (!name || name === c.name) return;
     const b = writeBatch(db); b.update(doc(db, 'rec_clients', id), { name });
     pays.filter((p) => p.clientId === id).forEach((p) => b.update(doc(db, 'rec_payments', p.id), { clientName: name }));
+    costs.filter((k) => k.clientId === id).forEach((k) => b.update(doc(db, 'rec_costs', k.id), { clientName: name }));
     await b.commit();
   }
   const mine = pays.filter((p) => p.clientId === id), n = mine.length;
@@ -516,6 +569,104 @@ $('rows').onclick = $('wrows').onclick = async (e) => {
   if (e.target.classList.contains('del') && confirm(`Supprimer le paiement ${isWait(p) ? 'en attente ' : ''}de ${p.clientName}${p.date ? ' du ' + fmtD(p.date) : ''} (${p.currency === 'EUR' ? fmtE(p.amount) : fmtX(p.amount)}) ?`)) await deleteDoc(doc(db, 'rec_payments', p.id));
 };
 
+// ---------- coûts (13/12) ----------
+// Ponctuel : compté une fois, à sa date. Mensuel : saisi une fois (date = première échéance), compté à chaque échéance
+// jusqu'à aujourd'hui ou jusqu'à « end » (bouton Arrêter). clientId vide = frais généraux de Petit Sac.
+let cCur = 'XOF', cType = 'ponctuel', cEdit = null;
+const orig = (p) => p.currency === 'EUR' ? fmtE(p.amount) : fmtX(p.amount);
+function times(k, today) {                     // nombre d'échéances déjà passées
+  const lim = k.end && k.end < today ? k.end : today;
+  if (k.date > lim) return 0;
+  if (k.type !== 'mensuel') return 1;
+  const a = parse(k.date); let n = 1;
+  while (ymd(addMonths(a, n)) <= lim) n++;
+  return n;
+}
+const running = (k, today) => k.type === 'mensuel' && k.date <= today && (!k.end || k.end > today);
+function syncCost() {
+  const m = cType === 'mensuel'; seg($('cCur'), 'c', cCur); seg($('cType'), 't', cType);
+  $('cDateLab').textContent = m ? 'Premier paiement le' : 'Date de la dépense'; show('cHint', m);
+}
+$('cCur').onclick = (e) => { const b = e.target.closest('button'); if (b) { cCur = b.dataset.c; syncCost(); } };
+$('cType').onclick = (e) => { const b = e.target.closest('button'); if (b) { cType = b.dataset.t; syncCost(); } };
+$('goCost').onclick = () => { $('costCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('cLabel').focus({ preventScroll: true }); };
+function fillCostClients() {
+  const keep = $('cClient').value;
+  $('cClient').innerHTML = '<option value="">Aucun : frais généraux</option>' + clients.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  if (clients.some((c) => c.id === keep)) $('cClient').value = keep;
+}
+function fillLabels() { $('cLabels').innerHTML = [...new Set(costs.map((k) => k.label))].sort((a, b) => a.localeCompare(b, 'fr')).map((l) => `<option value="${esc(l)}">`).join(''); }
+function resetCost() {
+  cEdit = null; $('cost').reset(); $('cDate').value = ymd(new Date()); cCur = 'XOF'; cType = 'ponctuel'; fillCostClients(); $('cClient').value = ''; syncCost();
+  $('costTitle').innerHTML = 'Nouveau <em>coût</em>'; $('cSave').textContent = 'Enregistrer le coût'; show('cCancel', false); $('costCard').classList.remove('edit-on');
+}
+$('cDate').value = ymd(new Date());
+$('cCancel').onclick = () => { resetCost(); $('cMsg').textContent = ''; };
+$('cost').onsubmit = async (e) => {
+  e.preventDefault();
+  const say2 = (t, c) => { $('cMsg').textContent = t; $('cMsg').className = 'msg ' + c; };
+  const label = $('cLabel').value.trim().replace(/\s+/g, ' '), amount = Number(String($('cAmount').value).replace(',', '.')), date = $('cDate').value;
+  if (!label) return say2('Indiquez la dépense.', 'err');
+  if (!(amount > 0)) return say2('Indiquez un montant supérieur à 0.', 'err');
+  if (!date) return say2('Indiquez la date.', 'err');
+  const old = cEdit && costs.find((k) => k.id === cEdit), cid = $('cClient').value;
+  const clientName = cid ? (clients.find((c) => c.id === cid)?.name || old?.clientName || '') : '';
+  const end = cType === 'mensuel' && old?.end && old.end >= date ? old.end : null;
+  const data = { label, amount, currency: cCur, type: cType, date, end, clientId: cid, clientName, comment: $('cComment').value.trim() };
+  $('cSave').disabled = true;
+  try {
+    if (cEdit) await updateDoc(doc(db, 'rec_costs', cEdit), { ...data, updatedAt: serverTimestamp() });
+    else await addDoc(collection(db, 'rec_costs'), { ...data, createdAt: serverTimestamp() });
+    say2(cEdit ? 'Coût modifié.' : 'Coût enregistré.', 'ok'); resetCost();
+  } catch (err) { say2('Enregistrement impossible : ' + (err.code || err.message), 'err'); }
+  $('cSave').disabled = false;
+};
+$('crows').onclick = async (e) => {
+  const tr = e.target.closest('tr'), k = tr && costs.find((x) => x.id === tr.dataset.id); if (!k) return;
+  const has = (c) => e.target.classList.contains(c);
+  const put = async (d) => { e.target.disabled = true; try { await updateDoc(doc(db, 'rec_costs', k.id), { ...d, updatedAt: serverTimestamp() }); } catch (err) { alert('Enregistrement impossible : ' + (err.code || err.message)); e.target.disabled = false; } };
+  if (has('stop')) {
+    tr.querySelector('.ra').innerHTML = `<div class="val"><small>Dernier jour</small><input type="date" class="vdate" min="${k.date}" value="${ymd(new Date())}" aria-label="Dernier jour"><div class="b"><button class="ok vok">Confirmer</button><button class="vno">Annuler</button></div></div>`;
+    tr.querySelector('.vdate').focus(); return;
+  }
+  if (has('vno')) return render();
+  if (has('vok')) { const d = tr.querySelector('.vdate').value; return d && d >= k.date ? put({ end: d }) : tr.querySelector('.vdate').focus(); }
+  if (has('go')) return put({ end: null });
+  if (has('ed')) {
+    cEdit = k.id; cCur = k.currency; cType = k.type;
+    if (k.clientId && !clients.some((c) => c.id === k.clientId)) $('cClient').insertAdjacentHTML('beforeend', `<option value="${esc(k.clientId)}">${esc(k.clientName)} (retiré de la liste)</option>`);
+    $('cLabel').value = k.label; $('cAmount').value = k.amount; $('cDate').value = k.date; $('cClient').value = k.clientId || ''; $('cComment').value = k.comment || ''; syncCost();
+    $('costTitle').innerHTML = 'Modifier le <em>coût</em>'; $('cSave').textContent = 'Enregistrer les modifications'; $('cMsg').textContent = '';
+    show('cCancel', true); $('costCard').classList.add('edit-on'); $('costCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (has('del') && confirm(`Supprimer le coût « ${k.label} » (${orig(k)}${k.type === 'mensuel' ? ' par mois' : ''}) ?${k.type === 'mensuel' ? ' Tous les mois déjà comptés disparaissent aussi. Pour garder l’historique, utilisez plutôt « Arrêter ».' : ''}`)) {
+    await deleteDoc(doc(db, 'rec_costs', k.id)); if (cEdit === k.id) resetCost();
+  }
+};
+// coûts du filtre courant : total dépensé à ce jour, coût mensuel en cours
+function costSums(f, today) {
+  const mine = costs.filter((k) => !f || k.clientId === f), spent = (k) => toX(k) * times(k, today);
+  const add = (arr, fn) => arr.reduce((s, k) => s + fn(k), 0), run = mine.filter((k) => running(k, today));
+  return { mine, spent, run, total: add(mine, spent), one: add(mine.filter((k) => k.type !== 'mensuel'), spent), month: add(run, toX) };
+}
+function renderCosts(f, today, cs) {
+  const other = disp === 'EUR' ? 'XOF' : 'EUR', nb = (n) => `${n} mois`;
+  $('cInfo').textContent = f ? 'Coûts liés au client choisi en haut de la page. Les frais généraux apparaissent avec « Tous les clients ».'
+    : 'Tous les coûts, déduits de l’encaissé dans les cartes du haut. Une date à venir n’est pas encore comptée.';
+  const list = [...cs.mine].sort((a, b) => (a.date.localeCompare(b.date) || ((a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0))) * (asc ? 1 : -1));
+  $('crows').innerHTML = list.map((k) => {
+    const m = k.type === 'mensuel', n = times(k, today), x = cs.spent(k), over = m && k.end && k.end <= today;
+    return `<tr data-id="${k.id}"${over ? ' class="off"' : ''}><td data-l="${m ? 'Depuis' : 'Date'}"><span>${fmtD(k.date)}${k.date > today ? '<small>prévu</small>' : ''}${m && k.end ? `<small>${over ? 'arrêté le' : 's’arrête le'} ${fmtD(k.end)}</small>` : ''}</span></td>
+      <td data-l="Dépense" class="cl"><span>${esc(k.label)}${k.clientName ? `<small style="font-weight:400">${esc(k.clientName)}</small>` : ''}</span></td>
+      <td data-l="Montant" class="num"><span><b>${orig(k)}</b><small>≈ ${inCur(toX(k), k.currency === 'EUR' ? 'XOF' : 'EUR')}${m ? ' par mois' : ''}</small></span></td>
+      <td data-l="Type"><span class="tag ${m ? 't-m' : 't-p'}">${m ? 'Mensuel' : 'Ponctuel'}</span></td>
+      <td data-l="Total dépensé" class="num"><span>${n ? `${inCur(x, disp)}${m ? `<small>${nb(n)}</small>` : ''}` : '<span style="opacity:.5">–</span>'}</span></td>
+      <td data-l="Commentaire" class="com">${esc(k.comment) || '<span style="opacity:.5">–</span>'}</td>
+      <td class="ra"><div>${m ? (k.end ? '<button class="go">Reprendre</button>' : '<button class="stop">Arrêter</button>') : ''}<button class="ed">Modifier</button><button class="del">Supprimer</button></div></td></tr>`;
+  }).join('') || `<tr><td colspan="7" class="empty">Aucun coût ${f ? 'pour ce client' : 'pour l’instant'}.</td></tr>`;
+  $('cfoot').innerHTML = list.length ? `<tr><td data-l="" colspan="4">Total dépensé</td><td data-l="Montant" class="num"><span>${inCur(cs.total, disp)}<small>≈ ${inCur(cs.total, other)}</small></span></td><td colspan="2"></td></tr>` : '';
+}
+
 // ---------- affichage ----------
 function render() {
   fillClientsUsage();
@@ -545,12 +696,20 @@ function render() {
   const prev = `<div class="prev"><em>Prévision mensuelle</em>${big(prevX)}<small>${nWm
     ? `${nPrev} client${nPrev > 1 ? 's' : ''}, dont ${nWm} en attente`
     : 'aucune mensualité en attente'}</small></div>`;
+  // coûts : bénéfice = encaissé moins coûts ; mois type = prévision mensuelle moins coûts mensuels en cours
+  const cs = costSums(f, today), net = total - cs.total, netM = prevX - cs.month;
+  const tone = (x) => x < 0 ? 'neg' : 'pos', plural = (n) => n > 1 ? 's' : '';
+  const bigT = (x) => big(x).replace('<b>', `<b class="${tone(x)}">`);
   const both = `<div class="prev both"><em>Encaissé + en attente</em>${big(total + dueX)}</div>`;
   $('kpis').innerHTML = [
     ['hi', big(total), 'Total encaissé', '', both],
     ['', big(dueX), 'En attente', waits.length ? `${waits.length} paiement${waits.length > 1 ? 's' : ''} à recevoir` : 'rien à recevoir'],
     ['', big(sum(act)), 'Mensuel récurrent', `${act.length} client${act.length > 1 ? 's' : ''} à jour (moins de 45 jours)`, prev],
     ['', `<b>${done.length}</b>`, `Paiement${done.length > 1 ? 's' : ''} reçu${done.length > 1 ? 's' : ''}`, `${nCli} client${nCli > 1 ? 's' : ''} · ponctuels : ${inCur(sum(ponct), disp)} (${alt(sum(ponct))})`],
+    ['', bigT(net), 'Bénéfice', 'encaissé moins coûts', `<div class="prev ink"><em>Avec l’en attente</em>${bigT(net + dueX)}</div>`],
+    ['', big(cs.total), 'Total des coûts', cs.mine.length ? `mensuels : ${inCur(cs.total - cs.one, disp)}<br>ponctuels : ${inCur(cs.one, disp)}` : f ? 'aucun coût lié à ce client' : 'aucun coût saisi'],
+    ['', big(cs.month), 'Coûts mensuels', cs.run.length ? `${cs.run.length} coût${plural(cs.run.length)} en cours` : 'aucun coût mensuel en cours', `<div class="prev ink"><em>Bénéfice mensuel prévu</em>${bigT(netM)}<small>prévision mensuelle moins coûts mensuels</small></div>`],
+    ['', `<b class="${total > 0 ? tone(net) : ''}">${total > 0 ? nfX.format(Math.round(net / total * 100)) + ' %' : '–'}</b>`, 'Marge', 'part de l’encaissé qui reste après les coûts'],
   ].map(([c, b, s, sm, x = '']) => `<div class="kpi ${c}">${b}<span>${s}</span>${sm ? `<small>${sm}</small>` : ''}${x}</div>`).join('');
   fitKpis();
   $('sortBtn').classList.toggle('desc', !asc); $('sortHint').textContent = asc ? 'Du plus ancien au plus récent. Touchez « Date » pour inverser.' : 'Du plus récent au plus ancien. Touchez « Date » pour inverser.';
@@ -577,6 +736,7 @@ function render() {
   }).join('');
   $('wfoot').innerHTML = waits.length ? `<tr><td data-l="">À recevoir (${waits.length})</td><td data-l="Montant" class="num"><span>${inCur(dueX, disp)}<small>≈ ${inCur(dueX, other)}</small></span></td><td colspan="4"></td></tr>` : '';
   $('foot').innerHTML = list.length ? `<tr><td data-l="" colspan="2">Total encaissé (${done.length})</td><td data-l="Montant" class="num"><span>${inCur(sum(done), disp)}<small>≈ ${inCur(sum(done), other)}</small>${fut.length ? `<small>+ ${inCur(sum(fut), disp)} prévu${fut.length > 1 ? 's' : ''}</small>` : ''}</span></td><td colspan="4"></td></tr>` : '';
+  renderCosts(f, today, cs);
   renderRecap(f);
 }
 // récapitulatif par client (tous les clients, le client filtré est surligné) : mensuel / ponctuel / total,
