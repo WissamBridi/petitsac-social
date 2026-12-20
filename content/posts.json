@@ -827,5 +827,45 @@
     "cover": "story_54_cover.jpg",
     "titre": "P.S. le petit conseil n° 3 : le logo en tout petit",
     "date": "2026-12-14"
+  },
+  {
+    "id": "story-55-conseil-fetes",
+    "type": "story",
+    "video": "story_55.mp4",
+    "cover": "story_55_cover.jpg",
+    "titre": "P.S. le petit conseil n° 4 : les horaires des fêtes",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "story-56-transforme-photos",
+    "type": "story",
+    "video": "story_56.mp4",
+    "cover": "story_56_cover.jpg",
+    "titre": "Petit Sac transforme : vos photos",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "story-57-coulisses-publication",
+    "type": "story",
+    "video": "story_57.mp4",
+    "cover": "story_57_cover.jpg",
+    "titre": "Dans les coulisses du sac n° 2 : comment naît une publication",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "story-58-conseil-bio",
+    "type": "story",
+    "video": "story_58.mp4",
+    "cover": "story_58_cover.jpg",
+    "titre": "P.S. le petit conseil n° 5 : la bio Instagram",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "story-59-deformation-logo",
+    "type": "story",
+    "video": "story_59.mp4",
+    "cover": "story_59_cover.jpg",
+    "titre": "Déformation professionnelle n° 3 : le logo en bonne qualité",
+    "date": "2026-12-25"
   }
 ]
