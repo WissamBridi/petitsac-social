@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Road Map Petit Sac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EE;--card:#FFFFFF;--ink:#17110C;--soft:#6B5F55;--line:#EADFCF;--terra:#C8442F;--terra-bg:#FBE6DF;--ok:#18753F}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.brand{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+h1{font:italic 400 clamp(40px,7vw,64px)/1 'Instrument Serif',serif;margin-top:6px}
+h1 em{color:var(--terra)}
+h2{font:italic 400 28px/1 'Instrument Serif',serif;margin-bottom:14px}
+.sub{color:var(--soft);margin-top:8px}
+.hbtn{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 13px Inter;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--terra)}
+.btn.main{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:transparent}
+.btn:focus-visible,.lnkb:focus-visible,.x:focus-visible,summary:focus-visible{outline:2px solid #F3C7A6;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:22px}
+input,textarea{font:400 16px/1.5 Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input:focus,textarea:focus{outline:2px solid #F3C7A6;border-color:var(--terra)}
+::placeholder{color:#9A8E84}
+.msg{font-size:13px;color:var(--soft)}
+.msg.err{color:var(--terra);font-weight:600}
+.msg.ok{color:var(--ok);font-weight:600}
+.hidden{display:none!important}
+.empty{color:var(--soft);font-style:italic;padding:8px 0}
+footer{margin-top:40px;color:var(--soft);font-size:12px}
+/* connexion : même fonctionnement que les Recettes */
+.login{max-width:440px;margin:40px auto}
+.login p{color:var(--soft);margin-bottom:14px}
+.gbtn{width:100%;background:#fff;border-color:#DADCE0;color:#1F1F1F;font-size:15px;padding:12px 18px;gap:10px}
+.gbtn:disabled{opacity:.6;cursor:wait}
+.gbtn svg{width:18px;height:18px;flex:none}
+.login .msg{margin-top:10px}
+details.alt{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+details.alt summary{cursor:pointer;font:600 13px Inter;color:var(--soft)}
+details.alt form{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+details.alt label{font:600 13px Inter;color:var(--soft)}
+/* barre du haut */
+.bar{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sum{color:var(--soft);font-size:14px}
+.sum b{color:var(--ink);font-weight:600}
+.newc{display:flex;gap:8px;flex:1 1 300px;max-width:440px}
+.newc input{background:var(--card);border-radius:999px;padding:7px 16px;min-height:40px}
+/* une fiche par client */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
+.rm{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rh h3{font:600 17px/1.3 Inter;overflow-wrap:anywhere}
+.pill{flex:none;font:600 12px/1 Inter;border-radius:999px;padding:6px 10px;background:var(--terra-bg);color:#9E3422;white-space:nowrap}
+.l{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.st{min-height:84px;resize:none;overflow:hidden}
+ul.todo{list-style:none;padding:0;display:flex;flex-direction:column}
+ul.todo li{display:flex;align-items:flex-start;gap:4px;border-radius:10px;padding-left:4px}
+ul.todo li:hover{background:var(--bg)}
+ul.todo li.none{color:var(--soft);font-style:italic;font-size:14px;padding:4px}
+ul.todo li.none:hover{background:none}
+ul.todo label{flex:1;display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:7px 0;min-width:0}
+ul.todo input[type=checkbox]{width:20px;height:20px;flex:none;margin:1px 0 0;padding:0;accent-color:var(--terra);cursor:pointer}
+ul.todo span{overflow-wrap:anywhere}
+ul.todo li.d span{text-decoration:line-through;color:var(--soft)}
+.x{all:unset;flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:999px;color:var(--soft);cursor:pointer;font-size:20px;line-height:1}
+.x:hover{color:var(--terra);background:var(--terra-bg)}
+.add{display:flex;gap:8px}
+.add input{padding:7px 12px}
+.btn.sm{padding:7px 14px}
+details.done summary{cursor:pointer;font:600 13px Inter;color:var(--soft);padding:4px 0;list-style:none;width:max-content}
+details.done summary::-webkit-details-marker{display:none}
+details.done summary::before{content:"+ ";color:var(--terra)}
+details.done[open] summary::before{content:"− "}
+.rf{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;border-top:1px solid var(--line);padding-top:4px;margin-top:4px;font-size:12px;color:var(--soft)}
+.rf .meta{min-width:0}
+.rf .acts{display:flex;gap:14px;flex:none}
+.saved:not(:empty)~.when{display:none}
+.saved{font-weight:600}
+.saved.ok{color:var(--ok)}
+.saved.err{color:var(--terra)}
+.lnkb{all:unset;cursor:pointer;font:600 12px Inter;color:var(--terra);padding:9px 0}
+.lnkb:hover{text-decoration:underline}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.newc{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Petit Sac · Espace privé</div>
+      <h1>Road <em>Map</em></h1>
+      <p class="sub">Où j’en suis avec chaque client, et ce qu’il reste à faire.</p>
+    </div>
+    <div class="hbtn">
+      <a class="btn" href="./">← Planning</a>
+      <a class="btn" href="calendrier.html">Calendrier</a>
+      <a class="btn" href="recettes.html">Recettes</a>
+      <button class="btn ghost hidden" id="logout">Se déconnecter</button>
+    </div>
+  </header>
+
+  <!-- connexion -->
+  <section class="card login hidden" id="loginBox">
+    <h2>Connexion</h2>
+    <p id="loginTxt">Connectez-vous avec votre compte Google. Ensuite, la page vous reconnaît toute seule sur cet appareil.</p>
+    <button type="button" class="btn gbtn" id="gSign"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuer avec Google</button>
+    <p class="msg" id="loginMsg"></p>
+    <details class="alt">
+      <summary>Recevoir plutôt un lien par e-mail</summary>
+      <form id="loginForm">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <div style="margin-top:10px"><button class="btn main" id="sendLink">Recevoir le lien</button></div>
+      </form>
+    </details>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="bar">
+      <p class="sum" id="sum"></p>
+      <form class="newc" id="newClient">
+        <input id="newName" maxlength="80" placeholder="Nouveau client" aria-label="Nom du nouveau client" autocomplete="off">
+        <button class="btn main">Ajouter</button>
+      </form>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty hidden" id="none">Aucun client pour l’instant&#8239;: ajoutez le premier ci-dessus.</p>
+  </div>
+  <p class="empty" id="boot">Chargement…</p>
+  <footer>Notes privées, visibles seulement par votre compte (base Firebase dédiée de Petit Sac). Elles ne sont jamais publiées ni écrites dans le dépôt.</footer>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, onAuthStateChanged, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, signOut, GoogleAuthProvider, signInWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+// Road Map : une fiche par client (« Où j'en suis » + liste « À faire »), collection rm_clients de la base privée petit-sac-site.
+// Dépôt public : aucun nom de client ni aucune note dans ce fichier. Tout est dans Firestore et l'accès ne dépend que des règles.
+const app = initializeApp({
+  apiKey: 'AIzaSyAVJ4mjGsOptHdyAlhc0wvIzJKeO4D26i0',
+  authDomain: 'petit-sac-site.firebaseapp.com',
+  projectId: 'petit-sac-site',
+  storageBucket: 'petit-sac-site.firebasestorage.app',
+  messagingSenderId: '191724079695',
+  appId: '1:191724079695:web:f78773970ea0ce1a6fb83a',
+});
+const auth = getAuth(app); auth.languageCode = 'fr';
+const db = getFirestore(app);
+const COL = 'rm_clients';
+const NB = ' ', NNB = ' ';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+const say = (t, cls = '') => { $('loginMsg').textContent = t; $('loginMsg').className = 'msg ' + cls; };
+
+// ---------- état ----------
+let items = [], unsub = [], focusId = null, pickAccount = false;
+const cards = new Map();                        // id de la fiche -> { el, data, timer, dirty }
+
+// ---------- connexion : compte Google (session gardée sur l'appareil), lien e-mail en secours ----------
+$('gSign').onclick = async () => {
+  const gp = new GoogleAuthProvider(), hint = LS.get('ps-rec-email');
+  gp.setCustomParameters(hint && !pickAccount ? { login_hint: hint } : { prompt: 'select_account' });
+  $('gSign').disabled = true; say('');
+  try { await signInWithPopup(auth, gp); pickAccount = false; }
+  catch (e) {
+    const c = e.code || e.message;
+    if (c === 'auth/popup-blocked') say(`La fenêtre Google a été bloquée${NB}: autorisez les fenêtres pour cette page, puis réessayez.`, 'err');
+    else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') say(`Connexion impossible${NB}: ` + c, 'err');
+  }
+  $('gSign').disabled = false;
+};
+async function finishLink() {
+  if (!isSignInWithEmailLink(auth, location.href)) return;
+  let email = LS.get('ps-rec-email');
+  if (!email) email = prompt(`Confirmez votre adresse e-mail pour terminer la connexion${NB}:`);
+  try { if (email) await signInWithEmailLink(auth, email.trim(), location.href); LS.del('ps-rec-email'); }
+  catch (e) { say('Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.', 'err'); }
+  history.replaceState(null, '', location.pathname);
+}
+$('loginForm').onsubmit = async (e) => {
+  e.preventDefault(); const email = $('email').value.trim(); $('sendLink').disabled = true;
+  try {
+    await sendSignInLinkToEmail(auth, email, { url: location.origin + location.pathname, handleCodeInApp: true });
+    LS.set('ps-rec-email', email);
+    say('Lien envoyé. Ouvrez l’e-mail sur cet appareil (pensez aux courriers indésirables).', 'ok');
+  } catch (err) { say(`Envoi impossible${NB}: ` + (err.code || err.message), 'err'); }
+  $('sendLink').disabled = false;
+};
+$('logout').onclick = () => signOut(auth);
+
+await finishLink();
+const LOGIN_TXT = $('loginTxt').textContent;
+onAuthStateChanged(auth, (u) => {
+  unsub.forEach((f) => f()); unsub = [];
+  show('boot', false); show('loginBox', !u); show('app', !!u); show('logout', !!u);
+  if (u) { if (u.email) LS.set('ps-rec-email', u.email); $('loginTxt').textContent = LOGIN_TXT; start(); }
+  else { $('email').value = LS.get('ps-rec-email') || ''; clearCards(); }
+});
+
+// ---------- données (temps réel) ----------
+function start() {
+  unsub.push(onSnapshot(collection(db, COL), (s) => {
+    items = s.docs.map((d) => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
+    render();
+  }, denied));
+}
+function denied(e) {
+  show('app', false); show('loginBox', true);
+  if (e.code !== 'permission-denied') return say(`Chargement impossible${NB}: ` + (e.code || e.message), 'err');
+  // compte sans accès : on ne le déconnecte pas (il peut servir ailleurs), le bouton Google propose de choisir un autre compte
+  unsub.forEach((f) => f()); unsub = []; clearCards();
+  const who = auth.currentUser?.email;
+  $('loginTxt').textContent = who ? `Le compte ${who} n’a pas accès à la Road Map. Connectez-vous avec le compte Google de Petit Sac.` : LOGIN_TXT;
+  pickAccount = true; say('');
+}
+function clearCards() { cards.forEach((c) => c.el.remove()); cards.clear(); items = []; }
+
+// ---------- outils ----------
+const byName = (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'fr', { sensitivity: 'base' });
+const plural = (n, one, many) => `${n}${NB}${n > 1 ? many : one}`;
+const rid = () => Math.random().toString(36).slice(2, 10);
+const todosOf = (it) => (Array.isArray(it?.todos) ? it.todos : []).filter((t) => t && typeof t.t === 'string');
+const ref = (id) => doc(db, COL, id);
+function when(d) {
+  if (!(d instanceof Date) || isNaN(d)) return '';
+  const now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
+  const h = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', `${NNB}h${NNB}`);
+  if (d.toDateString() === now.toDateString()) return `à ${h}`;
+  if (d.toDateString() === y.toDateString()) return 'hier';
+  return 'le ' + d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(d.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }) });
+}
+function grow(t) { t.style.height = 'auto'; t.style.height = Math.max(84, t.scrollHeight + 2) + 'px'; }
+function mark(c, txt, cls = '') {
+  const s = c.el.querySelector('.saved'); s.textContent = txt; s.className = 'saved ' + cls;
+  clearTimeout(c.markT); if (cls === 'ok') c.markT = setTimeout(() => { s.textContent = ''; }, 2500);
+}
+
+// ---------- fiches ----------
+function makeCard(id) {
+  const el = document.createElement('article');
+  el.className = 'rm'; el.dataset.id = id;
+  el.innerHTML = `
+    <div class="rh"><h3 class="nm"></h3><span class="pill hidden"></span></div>
+    <label class="l" for="st-${id}">Où j’en suis</label>
+    <textarea class="st" id="st-${id}" maxlength="6000" placeholder="Où en est ce client${NNB}?"></textarea>
+    <div class="l">À faire</div>
+    <ul class="todo open"></ul>
+    <form class="add"><input class="nt" maxlength="300" placeholder="Nouvelle tâche" autocomplete="off"><button class="btn sm">Ajouter</button></form>
+    <details class="done hidden"><summary></summary><ul class="todo"></ul></details>
+    <div class="rf"><span class="meta"><span class="saved" role="status"></span><span class="when"></span></span><span class="acts"><button type="button" class="lnkb ren">Renommer</button><button type="button" class="lnkb del">Supprimer</button></span></div>`;
+  const c = { el, id, data: null, timer: null, dirty: false };
+  const st = el.querySelector('.st');
+  st.addEventListener('input', () => { grow(st); c.dirty = true; mark(c, 'Enregistrement…'); clearTimeout(c.timer); c.timer = setTimeout(() => saveStatus(c), 700); });
+  st.addEventListener('blur', () => { if (c.dirty) saveStatus(c); });
+  el.querySelector('.add').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = el.querySelector('.nt'), t = inp.value.trim().slice(0, 300);
+    if (!t) return inp.focus();
+    inp.value = '';
+    setTodos(c, [...todosOf(c.data), { id: rid(), t, d: false }]);
+  });
+  el.addEventListener('change', (e) => {
+    const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
+    const tid = cb.closest('li').dataset.t;
+    setTodos(c, todosOf(c.data).map((x) => (x.id === tid ? { ...x, d: cb.checked } : x)));
+  });
+  el.addEventListener('click', (e) => {
+    const x = e.target.closest('.x');
+    if (x) { const tid = x.closest('li').dataset.t; setTodos(c, todosOf(c.data).filter((t) => t.id !== tid)); return; }
+    if (e.target.closest('.ren')) rename(c);
+    else if (e.target.closest('.del')) remove(c);
+  });
+  $('grid').appendChild(el);
+  return c;
+}
+
+function fill(c, it) {
+  c.data = it;
+  const el = c.el, st = el.querySelector('.st');
+  el.querySelector('.nm').textContent = it.name || '';
+  el.querySelector('.nt').setAttribute('aria-label', 'Nouvelle tâche pour ' + (it.name || 'ce client'));
+  if (document.activeElement !== st && !c.dirty && st.value !== (it.status || '')) st.value = it.status || '';
+  grow(st);
+  const all = todosOf(it), open = all.filter((t) => !t.d), done = all.filter((t) => t.d);
+  // garder le focus clavier sur la même tâche quand la liste est redessinée
+  const act = document.activeElement, li0 = act && el.contains(act) ? act.closest('li[data-t]') : null;
+  const keep = li0 ? { t: li0.dataset.t, x: act.classList.contains('x') } : null;
+  const li = (t) => `<li data-t="${esc(t.id)}"${t.d ? ' class="d"' : ''}><label><input type="checkbox"${t.d ? ' checked' : ''}><span>${esc(t.t)}</span></label><button type="button" class="x" aria-label="Supprimer la tâche ${esc(t.t)}">×</button></li>`;
+  el.querySelector('ul.open').innerHTML = open.length ? open.map(li).join('')
+    : `<li class="none">${done.length ? 'Tout est fait.' : 'Rien à faire pour l’instant.'}</li>`;
+  const dd = el.querySelector('details.done');
+  dd.classList.toggle('hidden', !done.length);
+  dd.querySelector('summary').textContent = done.length > 1 ? `${done.length}${NB}tâches faites` : `1${NB}tâche faite`;
+  dd.querySelector('ul').innerHTML = done.map(li).join('');
+  if (keep) {
+    const back = [...el.querySelectorAll('li[data-t]')].find((n) => n.dataset.t === keep.t);
+    const tgt = back && back.querySelector(keep.x ? '.x' : 'input');
+    if (tgt) tgt.focus({ preventScroll: true });
+  }
+  const pill = el.querySelector('.pill');
+  pill.classList.toggle('hidden', !open.length);
+  pill.textContent = `${open.length}${NB}à faire`;
+  const d = it.updatedAt && typeof it.updatedAt.toDate === 'function' ? it.updatedAt.toDate() : null;
+  el.querySelector('.when').textContent = d ? 'Mis à jour ' + when(d) : '';
+}
+
+function render() {
+  items.sort(byName);
+  const ids = new Set(items.map((i) => i.id));
+  for (const [id, c] of cards) if (!ids.has(id)) { c.el.remove(); cards.delete(id); }
+  for (const it of items) { let c = cards.get(it.id); if (!c) { c = makeCard(it.id); cards.set(it.id, c); } fill(c, it); }
+  // ordre alphabétique, sans perdre le curseur de la fiche en cours d'écriture
+  const grid = $('grid'), want = items.map((i) => cards.get(i.id).el);
+  if (want.some((el, k) => grid.children[k] !== el)) {
+    const a = document.activeElement; let sel = null;
+    try { if (a && typeof a.selectionStart === 'number') sel = [a.selectionStart, a.selectionEnd]; } catch {}
+    want.forEach((el) => grid.appendChild(el));
+    if (a && a !== document.body && document.activeElement !== a && document.contains(a)) {
+      a.focus({ preventScroll: true }); if (sel) try { a.setSelectionRange(sel[0], sel[1]); } catch {}
+    }
+  }
+  const open = items.reduce((n, i) => n + todosOf(i).filter((t) => !t.d).length, 0);
+  $('sum').innerHTML = items.length ? `<b>${plural(items.length, 'client', 'clients')}</b> · ${open ? plural(open, 'tâche à faire', 'tâches à faire') : 'aucune tâche à faire'}` : '';
+  show('none', !items.length);
+  if (focusId && cards.has(focusId)) {
+    const el = cards.get(focusId).el; focusId = null;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    el.querySelector('.st').focus({ preventScroll: true });
+  }
+}
+
+// ---------- enregistrements ----------
+async function saveStatus(c) {
+  clearTimeout(c.timer); c.timer = null;
+  const v = c.el.querySelector('.st').value;
+  c.dirty = false;
+  if (c.data && v === (c.data.status || '')) return mark(c, '');
+  mark(c, 'Enregistrement…');
+  try { await updateDoc(ref(c.id), { status: v, updatedAt: serverTimestamp() }); mark(c, 'Enregistré', 'ok'); }
+  catch (e) { c.dirty = true; mark(c, `Non enregistré${NB}: ` + (e.code || e.message), 'err'); }
+}
+async function setTodos(c, list) {
+  mark(c, 'Enregistrement…');
+  try { await updateDoc(ref(c.id), { todos: list, updatedAt: serverTimestamp() }); mark(c, 'Enregistré', 'ok'); }
+  catch (e) { mark(c, `Non enregistré${NB}: ` + (e.code || e.message), 'err'); }
+}
+async function rename(c) {
+  const v = prompt(`Nouveau nom du client${NB}:`, c.data?.name || ''); if (v == null) return;
+  const name = v.trim().slice(0, 80); if (!name || name === c.data?.name) return;
+  try { await updateDoc(ref(c.id), { name, updatedAt: serverTimestamp() }); }
+  catch (e) { mark(c, `Non enregistré${NB}: ` + (e.code || e.message), 'err'); }
+}
+async function remove(c) {
+  if (!confirm(`Supprimer la fiche «${NB}${c.data?.name || ''}${NB}» et toutes ses notes${NNB}? C’est définitif.`)) return;
+  try { await deleteDoc(ref(c.id)); }
+  catch (e) { mark(c, `Suppression impossible${NB}: ` + (e.code || e.message), 'err'); }
+}
+$('newClient').onsubmit = async (e) => {
+  e.preventDefault();
+  const inp = $('newName'), name = inp.value.trim().slice(0, 80);
+  if (!name) return inp.focus();
+  const twin = items.find((i) => byName(i, { name }) === 0);   // déjà là : on ouvre sa fiche
+  inp.value = '';
+  if (twin) { focusId = twin.id; return render(); }
+  const r = doc(collection(db, COL)); focusId = r.id;
+  try { await setDoc(r, { name, status: '', todos: [], updatedAt: serverTimestamp() }); }
+  catch (err) { focusId = null; inp.value = name; alert(`Ajout impossible${NB}: ` + (err.code || err.message)); }
+};
+// une note en cours d'écriture part tout de suite si l'on quitte la page ou change d'application
+const flush = () => cards.forEach((c) => { if (c.dirty) saveStatus(c); });
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => cards.forEach((c) => grow(c.el.querySelector('.st'))), 150); });
+</script>
+</body>
+</html>
