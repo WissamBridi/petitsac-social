@@ -132,16 +132,15 @@ footer{margin-top:40px;color:var(--soft);font-size:12px}
 
 
 <script>
-// Liens vers les webapps des clients de Petit Sac : ajouter une ligne par nouvelle webapp.
+// Liens vers les webapps des CALENDRIERS des clients (pas les sites internet) : une ligne par nouvelle webapp.
 const CLIENTS = [
   { name: 'Party Factory', what: 'Webapp de Fatima\u00a0: visuels et\u00a0validations', url: 'https://party-factory-app.web.app/' },
   { name: 'Cap Résidences', what: 'Webapp d’Ibrahim\u00a0: visuels et\u00a0validations', url: 'https://capresidences-app.web.app/' },
   { name: 'Clearnelis', what: 'Webapp de Kelly\u00a0: publications\u00a0LinkedIn', url: 'https://clearnelis-linkedin.web.app/' },
-  { name: 'Sagnse Show', what: 'Webapp de Rayan\u00a0: identité visuelle et\u00a0validations', url: 'https://sagnse-show-app.web.app/' },
+  { name: 'Sagnse Show', what: 'Webapp de Rayan\u00a0: visuels et\u00a0validations', url: 'https://sagnse-show-app.web.app/publications/' },
   { name: 'Imaginove', what: 'Webapp de Jean-Charles\u00a0: visuels et\u00a0validations', url: 'https://imaginove-app.web.app/' },
   { name: 'La Cocotte', what: 'Webapp de Maeva\u00a0: visuels et\u00a0validations', url: 'https://lacocotte-app.web.app/' },
   { name: 'KÓLLËRE', what: 'Webapp de Fatima\u00a0: publications Instagram et\u00a0LinkedIn', url: 'https://kollere-app.web.app/' },
-  { name: 'Yolo Pizza', what: 'Webapp de Rayan\u00a0: site et pizzas en\u00a03D', url: 'https://yolopizza-somone.web.app/' },
 ];
 document.getElementById('clients').innerHTML = CLIENTS.map((c) => `<a class="lnk" href="${c.url}" target="_blank" rel="noopener">
   <b>${c.name}</b><span>${c.what}</span><i>${c.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</i></a>`).join('');
