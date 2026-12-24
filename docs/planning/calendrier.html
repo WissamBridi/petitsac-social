@@ -232,6 +232,10 @@ const CLIENTS = [
   { k: 'ss', name: 'Sagnse Show', who: 'client', whoName: 'Rayan', color: '#9A6234', tint: '#F3E7DA', app: 'https://sagnse-show-app.web.app/publications/',
     email: 'admin@sagnse-show-app.firebaseapp.com',
     fb: { apiKey: 'AIzaSyAb2J9xPo-BVG1zAEIc0qa_s8ugsn2BaCs', authDomain: 'sagnse-show-app.firebaseapp.com', projectId: 'sagnse-show-app', appId: '1:932399871091:web:662e74add961229a3c2606' } },
+  // Alinéa partage un projet Firebase avec d'autres clients : ses fiches ont leur propre collection (col).
+  { k: 'al', name: 'Alinéa', who: 'client', whoName: 'Hussein', color: '#1F4FD8', tint: '#E1E9FC', app: 'https://alinea-saly-app.web.app/', col: 'al_posts',
+    email: 'alinea-admin@lacocotte-ngaparou-3be03.firebaseapp.com',
+    fb: { apiKey: 'AIzaSyDO0Ascc-v1a5Mlu95N8hf4R-lqs6BEdc8', authDomain: 'lacocotte-ngaparou-3be03.firebaseapp.com', projectId: 'lacocotte-ngaparou-3be03', appId: '1:1088649344609:web:e7f56975e115d42305dc20' } },
 ];
 const CL = Object.fromEntries(CLIENTS.map((c) => [c.k, c]));
 
@@ -275,7 +279,7 @@ CLIENTS.forEach((c) => {
   onAuthStateChanged(c.auth, (u) => {
     if (u && u.email !== c.email) { signOut(c.auth); return; }
     c.unsub?.(); c.unsub = null; c.posts = []; c.err = ''; c.user = u || null;
-    if (u) c.unsub = onSnapshot(collection(c.db, 'posts'), (s) => { c.posts = s.docs.map((d) => ({ id: d.id, ...d.data() })); c.err = ''; render(); },
+    if (u) c.unsub = onSnapshot(collection(c.db, c.col || 'posts'), (s) => { c.posts = s.docs.map((d) => ({ id: d.id, ...d.data() })); c.err = ''; render(); },
       (e) => { console.error(e); c.err = `${c.name} : lecture impossible (${e.code || e.message}).`; render(); });
     renderConn(); render();
   });
@@ -416,7 +420,7 @@ $('dform').addEventListener('submit', async (e) => {
   if (!noDate && !rows.length) return err('Ajoutez au moins un réseau avec son heure.');
   $('dSave').disabled = true; err('');
   try {
-    await updateDoc(doc(c.db, 'posts', p.id), { date: noDate ? null : date, slots: rows, updatedAt: serverTimestamp() });
+    await updateDoc(doc(c.db, c.col || 'posts', p.id), { date: noDate ? null : date, slots: rows, updatedAt: serverTimestamp() });
     $('dlg').close();
     toast(noDate ? `« ${p.title} » retiré du calendrier` : `Enregistré : ${dayLong(date)} · ${rows.map((s) => hh(s.time)).join(' et ')}`);
   } catch (x) { console.error(x); err('Enregistrement impossible : ' + (x.code || x.message)); }
@@ -434,7 +438,7 @@ document.addEventListener('dragover', (e) => { const d = dragKey && e.target.clo
 document.addEventListener('drop', async (e) => { const d = dragKey && e.target.closest?.('.day[data-d]'); if (!d) return;
   e.preventDefault(); const key = dragKey, ds = d.dataset.d; d.classList.remove('over');
   const { c, p } = find(key); if (!p || p.date === ds) return;
-  const prev = p.date, ref = doc(c.db, 'posts', p.id);
+  const prev = p.date, ref = doc(c.db, c.col || 'posts', p.id);
   try {
     await updateDoc(ref, { date: ds, updatedAt: serverTimestamp() });
     toast(`« ${p.title} » déplacé au ${dayLong(ds).toLowerCase()}`, async () => {
