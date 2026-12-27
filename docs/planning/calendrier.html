@@ -232,10 +232,13 @@ const CLIENTS = [
   { k: 'ss', name: 'Sagnse Show', who: 'client', whoName: 'Rayan', color: '#9A6234', tint: '#F3E7DA', app: 'https://sagnse-show-app.web.app/publications/',
     email: 'admin@sagnse-show-app.firebaseapp.com',
     fb: { apiKey: 'AIzaSyAb2J9xPo-BVG1zAEIc0qa_s8ugsn2BaCs', authDomain: 'sagnse-show-app.firebaseapp.com', projectId: 'sagnse-show-app', appId: '1:932399871091:web:662e74add961229a3c2606' } },
-  // Alinéa partage un projet Firebase avec d'autres clients : ses fiches ont leur propre collection (col).
+  // Alinéa et DJARNA partagent un projet Firebase avec d'autres clients : leurs fiches ont leur propre collection (col).
   { k: 'al', name: 'Alinéa', who: 'client', whoName: 'Hussein', color: '#1F4FD8', tint: '#E1E9FC', app: 'https://alinea-saly-app.web.app/', col: 'al_posts',
     email: 'alinea-admin@lacocotte-ngaparou-3be03.firebaseapp.com',
     fb: { apiKey: 'AIzaSyDO0Ascc-v1a5Mlu95N8hf4R-lqs6BEdc8', authDomain: 'lacocotte-ngaparou-3be03.firebaseapp.com', projectId: 'lacocotte-ngaparou-3be03', appId: '1:1088649344609:web:e7f56975e115d42305dc20' } },
+  { k: 'dj', name: 'DJARNA', who: 'client', whoName: 'Estelle', color: '#2B2117', tint: '#EFE6D6', app: 'https://djarna-app.web.app/', col: 'dj_posts',
+    email: 'djarna-admin@lacocotte-ngaparou-3be03.firebaseapp.com',
+    fb: { apiKey: 'AIzaSyDO0Ascc-v1a5Mlu95N8hf4R-lqs6BEdc8', authDomain: 'lacocotte-ngaparou-3be03.firebaseapp.com', projectId: 'lacocotte-ngaparou-3be03', appId: '1:1088649344609:web:134be5db254274f905dc20' } },
 ];
 const CL = Object.fromEntries(CLIENTS.map((c) => [c.k, c]));
 
