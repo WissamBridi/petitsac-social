@@ -59,7 +59,7 @@ input:focus,select:focus{outline:2px solid #F3C7A6;border-color:var(--terra)}
 .lg[aria-pressed=true]{background:var(--t);border-color:var(--c)}
 .lg[aria-pressed=false]{opacity:.6}
 .lg[aria-pressed=false] .dot{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
-.lg .n{font-weight:700;color:var(--c)}
+.lg .n{font-weight:700;color:var(--k,var(--c))}
 .legend .key{font-size:12.5px;color:var(--soft);display:inline-flex;align-items:center;gap:6px;margin-left:4px}
 .legend .key i{display:inline-block;width:24px;height:16px;border-radius:4px;border-left:4px dashed var(--soft);background:#F1E9DE}
 
@@ -78,13 +78,13 @@ input:focus,select:focus{outline:2px solid #F3C7A6;border-color:var(--terra)}
 .ev{position:relative;display:flex;align-items:stretch;min-width:0;border-radius:9px;background:var(--t);border-left:4px solid var(--c)}
 .ev[draggable=true]{cursor:grab}
 .ev .go{flex:1;min-width:0;padding:5px 2px 6px 7px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:1px}
-.ev .cl{font:700 10.5px/1.3 Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .cl{font:700 10.5px/1.3 Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--k,var(--c));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev .ti{font:500 12px/1.35 Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev .ti b{font-weight:700}
 .ev .sl{display:flex;flex-wrap:wrap;gap:2px 8px;font:700 12px/1.4 Inter;font-variant-numeric:tabular-nums}
 .ev .sl>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .ev .sl .nt{font-weight:600;color:var(--warn)}
-.ic{display:inline-flex;gap:2px;color:var(--c)}
+.ic{display:inline-flex;gap:2px;color:var(--k,var(--c))}
 .ic svg{width:12px;height:12px;display:block}
 .ev .ed{flex:none;width:28px;border:0;background:transparent;border-radius:0 9px 9px 0;cursor:pointer;color:var(--soft);display:grid;place-items:center;padding:0}
 .ev .ed svg{width:15px;height:15px}
@@ -114,7 +114,7 @@ input:focus,select:focus{outline:2px solid #F3C7A6;border-color:var(--terra)}
 dialog{margin:auto;border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--card);box-shadow:0 30px 80px rgba(23,17,12,.28)}
 dialog::backdrop{background:rgba(23,17,12,.45)}
 dialog form{padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px}
-.dcl{display:flex;align-items:center;gap:8px;font:700 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.dcl{display:flex;align-items:center;gap:8px;font:700 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--k,var(--c))}
 dialog h2{font-size:26px;margin:0;text-wrap:balance}
 .f{display:flex;flex-direction:column;gap:6px}
 .f label,.f .l{font:600 13px Inter;color:var(--soft)}
@@ -219,6 +219,9 @@ import { getFirestore, collection, doc, onSnapshot, updateDoc, serverTimestamp }
 
 // Une ligne par client qui a une webapp de validation (projet Firebase dédié, compte « Petit Sac Admin »).
 // La couleur du client sert partout sur la page. Ajouter un client = ajouter une ligne ici.
+// Réglages facultatifs : col = collection des fiches (projet partagé), ink = couleur du texte si la couleur est trop claire,
+// nets = réseaux proposés par le crayon (sinon Instagram + Facebook, Instagram, Facebook, TikTok),
+// cal = fiches sans date à montrer dans « À programmer » (sinon toutes les fiches d'un mois).
 const CLIENTS = [
   { k: 'pf', name: 'Party Factory', who: 'fatima', whoName: 'Fatima', color: '#A23E6E', tint: '#FBE4EE', app: 'https://party-factory-app.web.app/',
     email: 'admin@party-factory-app.firebaseapp.com',
@@ -232,13 +235,22 @@ const CLIENTS = [
   { k: 'ss', name: 'Sagnse Show', who: 'client', whoName: 'Rayan', color: '#9A6234', tint: '#F3E7DA', app: 'https://sagnse-show-app.web.app/publications/',
     email: 'admin@sagnse-show-app.firebaseapp.com',
     fb: { apiKey: 'AIzaSyAb2J9xPo-BVG1zAEIc0qa_s8ugsn2BaCs', authDomain: 'sagnse-show-app.firebaseapp.com', projectId: 'sagnse-show-app', appId: '1:932399871091:web:662e74add961229a3c2606' } },
-  // Alinéa et DJARNA partagent un projet Firebase avec d'autres clients : leurs fiches ont leur propre collection (col).
+  // Alinéa, DJARNA, KÓLLËRE et Yolo Pizza partagent un projet Firebase avec d'autres clients : leurs fiches ont leur propre collection (col).
   { k: 'al', name: 'Alinéa', who: 'client', whoName: 'Hussein', color: '#1F4FD8', tint: '#E1E9FC', app: 'https://alinea-saly-app.web.app/', col: 'al_posts',
     email: 'alinea-admin@lacocotte-ngaparou-3be03.firebaseapp.com',
     fb: { apiKey: 'AIzaSyDO0Ascc-v1a5Mlu95N8hf4R-lqs6BEdc8', authDomain: 'lacocotte-ngaparou-3be03.firebaseapp.com', projectId: 'lacocotte-ngaparou-3be03', appId: '1:1088649344609:web:e7f56975e115d42305dc20' } },
   { k: 'dj', name: 'DJARNA', who: 'client', whoName: 'Estelle', color: '#2B2117', tint: '#EFE6D6', app: 'https://djarna-app.web.app/', col: 'dj_posts',
+    cal: (p) => !/^s0_/.test(p.id) && (!!p.date || /^mois/.test(p.series || '')), // s0_logo = choix du logo, pas une publication
     email: 'djarna-admin@lacocotte-ngaparou-3be03.firebaseapp.com',
     fb: { apiKey: 'AIzaSyDO0Ascc-v1a5Mlu95N8hf4R-lqs6BEdc8', authDomain: 'lacocotte-ngaparou-3be03.firebaseapp.com', projectId: 'lacocotte-ngaparou-3be03', appId: '1:1088649344609:web:134be5db254274f905dc20' } },
+  // KÓLLËRE : une fiche par réseau (champ net : ig ou li), Instagram et LinkedIn ; les pistes de DA et la réserve n'ont pas de net.
+  { k: 'kl', name: 'KÓLLËRE', who: 'client', whoName: 'Fatima', color: '#3D4B5F', tint: '#E9ECEF', app: 'https://kollere-app.web.app/', col: 'kl_posts',
+    nets: ['ig', 'li'], cal: (p) => !!p.net,
+    email: 'kollere-admin@lacocotte-ngaparou-3be03.firebaseapp.com',
+    fb: { apiKey: 'AIzaSyDO0Ascc-v1a5Mlu95N8hf4R-lqs6BEdc8', authDomain: 'lacocotte-ngaparou-3be03.firebaseapp.com', projectId: 'lacocotte-ngaparou-3be03', appId: '1:1088649344609:web:25022e1569b8618b05dc20' } },
+  { k: 'yp', name: 'Yolo Pizza', who: 'client', whoName: 'Rayan', color: '#E0A100', tint: '#FFF6D6', ink: '#B81C10', app: 'https://yolopizza-app.web.app/', col: 'yp_posts',
+    email: 'yolopizza-admin@lacocotte-ngaparou-3be03.firebaseapp.com',
+    fb: { apiKey: 'AIzaSyDO0Ascc-v1a5Mlu95N8hf4R-lqs6BEdc8', authDomain: 'lacocotte-ngaparou-3be03.firebaseapp.com', projectId: 'lacocotte-ngaparou-3be03', appId: '1:1088649344609:web:336d7262916c9b5f05dc20' } },
 ];
 const CL = Object.fromEntries(CLIENTS.map((c) => [c.k, c]));
 
@@ -248,12 +260,15 @@ const show = (id, on) => $(id).classList.toggle('hidden', !on);
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const DOW = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-const FMT = { carrousel: 'Carrousel', visuel: 'Visuel', reel: 'Reel', story: 'Story', couverture: 'Couverture Facebook', texte: 'Texte', charte: 'Charte' };
-const NET = { igfb: 'Instagram + Facebook', ig: 'Instagram', fb: 'Facebook', tiktok: 'TikTok' };
+const FMT = { carrousel: 'Carrousel', visuel: 'Visuel', reel: 'Reel', story: 'Story', couverture: 'Couverture Facebook', texte: 'Texte', charte: 'Charte', banniere: 'Bannière', article: 'Article' };
+const NET = { igfb: 'Instagram + Facebook', ig: 'Instagram', fb: 'Facebook', tiktok: 'TikTok', li: 'LinkedIn' };
+const NETS = ['igfb', 'ig', 'fb', 'tiktok']; // réseaux proposés par défaut (LinkedIn seulement pour les clients qui y publient : nets)
+const netsOf = (c, cur) => [...new Set([...(c.nets || NETS), ...(cur ? [cur] : [])])]; // garde toujours le réseau déjà enregistré
 const SVG = {
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.5" fill="currentColor"/></svg>',
   fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.8v3.2h2.7v8h3.1z"/></svg>',
   tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 2.5c.4 2.4 1.9 3.9 4.2 4.1v3.2c-1.5 0-3-.5-4.2-1.3v6.5c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.5 0-2.7 1.2-2.7 2.7s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7V2.5h3.3z"/></svg>',
+  li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM3.2 9.4h4v11.4h-4V9.4zm6.4 0h3.8V11h.1c.5-1 1.8-2 3.8-2 4 0 4.7 2.6 4.7 6v5.8h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-4V9.4z"/></svg>',
 };
 const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>';
 
@@ -265,7 +280,8 @@ const dayLong = (s) => { const d = dOf(s); return `${JOURS[d.getDay()]} ${nDay(d
 const hh = (t) => { const [h, m] = String(t).split(':'); return `${+h} h${m && m !== '00' ? ' ' + m : ''}`; };
 const slotsOf = (p) => (p.slots || []).slice().sort((a, b) => String(a.time).localeCompare(String(b.time)));
 const icons = (net) => `<i class="ic">${(net === 'igfb' ? ['ig', 'fb'] : [net]).map((n) => SVG[n] || '').join('')}</i><span class="sr">${NET[net] || esc(net)}</span>`;
-const isCalPost = (p) => !!p.date || /^mois/.test(p.series || '');
+const isCalPost = (c, p) => (c.cal ? c.cal(p) : !!p.date || /^mois/.test(p.series || ''));
+const vars = (c) => `--c:${c.color};--t:${c.tint};--k:${c.ink || c.color}`; // --k = couleur du texte et des icônes
 // le titre commence déjà par le format (« Story · quiz… », « Reel « … » ») : on ne le répète pas
 const fmtIn = (p) => { const f = (FMT[p.format] || p.format || '').toLowerCase(); return !f || String(p.title || '').toLowerCase().startsWith(f); };
 
@@ -290,7 +306,7 @@ CLIENTS.forEach((c) => {
 function renderConn() {
   const off = CLIENTS.filter((c) => c.user === null);
   show('conn', off.length > 0);
-  $('logins').innerHTML = off.map((c) => `<form class="login" data-k="${c.k}" style="--c:${c.color};--t:${c.tint}">
+  $('logins').innerHTML = off.map((c) => `<form class="login" data-k="${c.k}" style="${vars(c)}">
       <span class="who"><i class="dot"></i>${esc(c.name)}</span>
       <input class="sr" type="email" name="username" autocomplete="username" value="${esc(c.email)}" tabindex="-1" readonly aria-hidden="true">
       <input type="password" name="pw" autocomplete="current-password" required placeholder="Mot de passe" aria-label="Mot de passe Petit Sac Admin de ${esc(c.name)}">
@@ -317,7 +333,7 @@ function chip({ c, p, key }, drag) {
   const L = slotsOf(p), st = status(c, p);
   const sl = L.length ? L.map((s) => `<span>${hh(s.time)}${icons(s.net)}</span>`).join('') : '<span class="nt">Heure à fixer</span>';
   const label = `${p.title} · ${c.name} · ${FMT[p.format] || p.format || ''}${p.date ? ' · ' + dayLong(p.date) : ''}${L.length ? ' · ' + L.map((s) => `${NET[s.net] || s.net} ${hh(s.time)}`).join(', ') : ''} · ${st.txt}`;
-  return `<div class="ev${st.cls}" style="--c:${c.color};--t:${c.tint}" data-key="${esc(key)}"${drag ? ' draggable="true"' : ''} title="${esc(label)}">
+  return `<div class="ev${st.cls}" style="${vars(c)}" data-key="${esc(key)}"${drag ? ' draggable="true"' : ''} title="${esc(label)}">
     <a class="go" href="${c.app}#c_${encodeURIComponent(p.id)}" target="${c.k}-webapp" draggable="false" aria-label="${esc('Ouvrir dans la webapp : ' + label)}">
       <span class="cl">${esc(c.name)}</span>
       <span class="ti">${fmtIn(p) ? '' : `<b>${esc(FMT[p.format] || p.format || '')}</b> · `}${esc(p.title)}</span>
@@ -339,7 +355,7 @@ function render() {
   $('errs').innerHTML = CLIENTS.filter((c) => c.err).map((c) => `<p class="cerr">${esc(c.err)}</p>`).join('');
   $('legend').innerHTML = CLIENTS.map((c) => {
     const n = c.posts.filter((p) => p.date && p.date.startsWith(ym)).length, on = !S.hidden.has(c.k);
-    return `<button type="button" class="lg" data-f="${c.k}" aria-pressed="${on}" style="--c:${c.color};--t:${c.tint}" title="${on ? 'Masquer' : 'Afficher'} ${esc(c.name)}">
+    return `<button type="button" class="lg" data-f="${c.k}" aria-pressed="${on}" style="${vars(c)}" title="${on ? 'Masquer' : 'Afficher'} ${esc(c.name)}">
       <i class="dot"></i>${esc(c.name)}<span class="n">${c.user ? n : c.user === null ? 'non connecté' : '…'}</span></button>`; }).join('')
     + '<span class="key"><i></i>pointillés : pas encore validé des deux côtés</span>';
   const byDay = new Map();
@@ -361,7 +377,7 @@ function render() {
         <h3>${dayLong(ds)}${ds === today ? '<span>Aujourd’hui</span>' : ''}</h3>${byDay.get(ds).map((it) => chip(it, false)).join('')}</section>`).join('')
       : `<p class="empty">${CLIENTS.some((c) => c.user) ? 'Aucune publication ce mois-ci.' : 'Connectez-vous aux webapps pour voir le calendrier.'}</p>`);
   }
-  const U = CLIENTS.flatMap((c, ci) => (c.user && !S.hidden.has(c.k) ? c.posts.filter((p) => !p.date && isCalPost(p)).map((p) => ({ c, p, ci, key: c.k + ':' + p.id })) : []));
+  const U = CLIENTS.flatMap((c, ci) => (c.user && !S.hidden.has(c.k) ? c.posts.filter((p) => !p.date && isCalPost(c, p)).map((p) => ({ c, p, ci, key: c.k + ':' + p.id })) : []));
   $('todo').innerHTML = U.map((it) => chip(it, false)).join('');
   show('todoCard', U.length > 0);
 }
@@ -388,7 +404,7 @@ const find = (key) => { const i = key.indexOf(':'), c = CL[key.slice(0, i)]; ret
 let editing = null;
 function slotRow(s) {
   const r = document.createElement('div'); r.className = 'srow';
-  r.innerHTML = `<select aria-label="Réseau">${Object.entries(NET).map(([k, l]) => `<option value="${k}"${k === s.net ? ' selected' : ''}>${l}</option>`).join('')}</select>
+  r.innerHTML = `<select aria-label="Réseau">${netsOf(editing.c, s.net).map((k) => `<option value="${k}"${k === s.net ? ' selected' : ''}>${NET[k] || esc(k)}</option>`).join('')}</select>
     <input type="time" step="300" value="${esc(s.time || '')}" aria-label="Heure (Dakar)"><button type="button" class="rm" aria-label="Retirer ce réseau">×</button>`;
   $('dSlots').append(r); syncAdd();
 }
@@ -397,18 +413,18 @@ const syncNoDate = () => { const off = $('dNoDate').checked; $('dDate').disabled
 function openEdit(key) {
   const { c, p } = find(key); if (!p) return;
   editing = { c, p };
-  $('dCl').style.setProperty('--c', c.color);
+  $('dCl').style.setProperty('--c', c.color); $('dCl').style.setProperty('--k', c.ink || c.color);
   $('dCl').innerHTML = `<i class="dot"></i>${esc(c.name)} · ${esc(FMT[p.format] || p.format || '')}`;
   $('dlgT').textContent = p.title;
   $('dSt').textContent = { 'non validé': 'Non validé.', 'à valider par Petit Sac': 'Pas encore validé par Petit Sac.', validé: `Validé par Petit Sac et par ${c.whoName}.` }[status(c, p).txt] || `Validé par Petit Sac, en attente de ${c.whoName}.`;
   $('dDate').value = p.date || '';
   $('dNoDate').checked = false; syncNoDate();
-  $('dSlots').innerHTML = ''; (p.slots?.length ? slotsOf(p) : [{ net: 'igfb', time: '' }]).forEach(slotRow);
+  $('dSlots').innerHTML = ''; (p.slots?.length ? slotsOf(p) : [{ net: netsOf(c).includes(p.net) ? p.net : netsOf(c)[0], time: '' }]).forEach(slotRow);
   $('dOpen').href = `${c.app}#c_${encodeURIComponent(p.id)}`; $('dOpen').target = c.k + '-webapp';
   $('dErr').textContent = ''; $('dlg').showModal();
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-ed]'); if (b) openEdit(b.dataset.ed); });
-$('dAdd').onclick = () => { const used = [...$('dSlots').querySelectorAll('select')].map((s) => s.value); slotRow({ net: used.includes('tiktok') ? 'igfb' : 'tiktok', time: '' }); $('dSlots').lastElementChild.querySelector('input').focus(); };
+$('dAdd').onclick = () => { const used = [...$('dSlots').querySelectorAll('select')].map((s) => s.value); const L = netsOf(editing.c); slotRow({ net: editing.c.nets ? (L.find((n) => !used.includes(n)) || L[0]) : used.includes('tiktok') ? 'igfb' : 'tiktok', time: '' }); $('dSlots').lastElementChild.querySelector('input').focus(); };
 $('dSlots').addEventListener('click', (e) => { if (e.target.closest('.rm')) { e.target.closest('.srow').remove(); syncAdd(); } });
 $('dNoDate').onchange = syncNoDate;
 $('dCancel').onclick = () => $('dlg').close();
